@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hamro Vanksawali</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
+<style>
+:root{
+  --bg:#f6f7fa;--surface:#fff;--ink:#14243a;--muted:#55627a;
+  --crimson:#b3123a;--leaf:#2f6b4f;--gold:#e0a526;--line:#d5d9e3;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a2b;--surface:#172640;--ink:#eef1f7;--muted:#9fadc6;
+  --crimson:#ff5c82;--leaf:#6fcf9f;--gold:#f0bb48;--line:#2b3c5a
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1a2b;--surface:#172640;--ink:#eef1f7;--muted:#9fadc6;
+  --crimson:#ff5c82;--leaf:#6fcf9f;--gold:#f0bb48;--line:#2b3c5a
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Mukta",system-ui,sans-serif;font-size:18px;line-height:1.5}
+
+.border{
+  height:28px;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'><rect width='64' height='28' fill='%23b3123a'/><rect y='0' width='64' height='3' fill='%23e0a526'/><rect y='25' width='64' height='3' fill='%23e0a526'/><path d='M16 3L29 14L16 25L3 14Z' fill='%23e0a526'/><path d='M16 7L24 14L16 21L8 14Z' fill='%23b3123a'/><circle cx='16' cy='14' r='3' fill='%23fff'/><path d='M48 3L61 14L48 25L35 14Z' fill='%232f6b4f'/><path d='M48 7L56 14L48 21L40 14Z' fill='%23e0a526'/><circle cx='48' cy='14' r='3' fill='%2314243a'/></svg>") repeat-x left center
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 44px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px}
+.logo{font-family:"Yatra One",Georgia,serif;font-size:24px;color:var(--crimson)}
+.right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:15px;font-weight:600;background:none;color:var(--ink);border:0;padding:5px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font-family:"Yatra One",Georgia,serif;font-weight:400;font-size:clamp(28px,5vw,42px);margin:8px 0 16px}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+.row input{flex:1 1 220px}
+.btn{font:inherit;font-weight:700;background:var(--crimson);color:#fff;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
+.btn.sec{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.link{font:inherit;background:none;border:0;color:var(--crimson);font-weight:700;cursor:pointer;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{font:inherit;font-size:20px;font-weight:700;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--leaf);border-radius:14px;padding:18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.cols{display:grid;grid-template-columns:1.75fr 1fr;gap:28px;align-items:start}
+.cols > section{min-width:0}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.form label{display:grid;gap:3px;font-weight:600;font-size:15px}
+.form fieldset{border:1.5px dashed var(--gold);border-radius:12px;display:grid;gap:8px;padding:12px}
+.form legend{font-size:14px;color:var(--muted);padding:0 6px}
+.form-head{display:flex;justify-content:space-between;align-items:center}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.toolbar input{flex:1 1 200px}
+.badge{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--leaf) 16%,var(--surface));color:var(--leaf)}
+
+/* Plain Family Name at Top of Tree */
+.tree-top-name{
+  position:relative;
+  z-index:1;
+  font-family:"Yatra One",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(26px,3.8vw,38px);
+  line-height:1.2;
+  color:var(--crimson);
+  text-align:center;
+  margin:0 0 18px 0
+}
+
+/* Ornate Tree Container */
+.tree-stage{
+  position:relative;
+  background:
+    radial-gradient(circle at center, color-mix(in srgb,var(--gold) 12%,transparent) 0%, transparent 68%),
+    var(--surface);
+  border:2px solid color-mix(in srgb,var(--gold) 70%,var(--line));
+  border-radius:18px;
+  padding:20px;
+  overflow:hidden;
+  overflow:clip;
+  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--crimson) 10%,transparent)
+}
+.tree-stage::before{
+  content:"";
+  position:absolute;inset:8px;
+  border:1px dashed color-mix(in srgb,var(--leaf) 45%,transparent);
+  border-radius:12px;
+  pointer-events:none;
+  z-index:0
+}
+.tree-stage::after{
+  content:"";
+  position:absolute;inset:0;
+  background-image:var(--wm);
+  background-repeat:repeat;
+  pointer-events:none;
+  z-index:0
+}
+#treeBox{position:relative;z-index:1;overflow-x:auto;padding:8px 4px}
+
+/* Real Top-Down Family Tree Branches */
+.ft-tree{display:inline-flex;justify-content:center;min-width:100%}
+.ft-tree ul{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  list-style:none;
+  margin:0;
+  padding:22px 0 0 0;
+  position:relative
+}
+.ft-tree ul.ft-roots{padding-top:0;gap:36px;flex-wrap:wrap}
+
+.ft-tree ul::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  width:2.5px;
+  height:22px;
+  background:color-mix(in srgb,var(--leaf) 75%,var(--gold));
+  transform:translateX(-50%)
+}
+.ft-tree ul.ft-roots::before{display:none}
+
+.ft-tree li{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  padding:22px 10px 0 10px
+}
+.ft-tree ul.ft-roots > li{padding-top:0}
+
+.ft-tree li::before,
+.ft-tree li::after{
+  content:"";
+  position:absolute;
+  top:0;
+  width:50%;
+  height:22px;
+  border-top:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))
+}
+.ft-tree li::before{left:0;border-right:1.25px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))}
+.ft-tree li::after{right:0;border-left:1.25px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))}
+
+.ft-tree li:only-child{padding-top:22px}
+.ft-tree li:only-child::before,
+.ft-tree li:only-child::after{display:none}
+.ft-tree li:only-child > .ft-node::before{
+  content:"";
+  position:absolute;
+  top:-22px;
+  left:50%;
+  width:2.5px;
+  height:22px;
+  background:color-mix(in srgb,var(--leaf) 75%,var(--gold));
+  transform:translateX(-50%)
+}
+
+.ft-tree li:first-child::before{border-top:none;border-right:none}
+.ft-tree li:last-child::after{border-top:none;border-left:none}
+.ft-tree li:first-child:not(:only-child)::after{border-left:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold));border-radius:8px 0 0 0}
+.ft-tree li:last-child:not(:only-child)::before{border-right:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold));border-radius:0 8px 0 0}
+
+.ft-tree ul.ft-roots > li::before,
+.ft-tree ul.ft-roots > li::after,
+.ft-tree ul.ft-roots > li > .ft-node::before{display:none}
+
+.ft-node{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+
+.couple{
+  display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;
+  background:color-mix(in srgb,var(--bg) 86%,var(--surface));
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:6px 10px;
+  white-space:nowrap
+}
+
+/* Braided Marriage Rope */
+.rope{
+  display:inline-flex;
+  align-items:center;
+  width:34px;
+  height:18px;
+  margin:0 2px;
+  position:relative;
+  flex-shrink:0
+}
+.rope::before{
+  content:"";
+  position:absolute;
+  left:1px;right:1px;top:50%;
+  height:4px;
+  transform:translateY(-50%);
+  border-radius:999px;
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--gold) 0px,
+    var(--gold) 4px,
+    var(--crimson) 4px,
+    var(--crimson) 8px
+  );
+  box-shadow:0 1px 1px rgba(0,0,0,.22)
+}
+.rope::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:10px;height:10px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--crimson);
+  border:2px solid var(--gold);
+  border-radius:2px
+}
+
+.p-wrap{display:inline-flex;align-items:center;gap:2px}
+.p{
+  font:inherit;font-size:15px;font-weight:700;
+  background:var(--surface);color:var(--ink);
+  border:2px solid var(--leaf);border-radius:11px;
+  padding:4px 10px;display:inline-flex;align-items:center;
+  box-shadow:0 2px 6px rgba(20,36,58,.05)
+}
+.p.m{border-left:5px solid var(--leaf)}
+.p small{font-weight:400;color:var(--muted);margin-left:5px}
+button.p.f{border-color:var(--crimson);border-left:5px solid var(--crimson);cursor:pointer}
+button.p.f:hover{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
+button.p.m{cursor:pointer}
+button.p.m:hover{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
+.p.hit{background:color-mix(in srgb,var(--gold) 32%,var(--surface));border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.act-icon{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:2px 4px;border-radius:6px}
+.act-icon:hover{background:var(--line);color:var(--ink)}
+.hint{color:var(--muted);font-size:15px}
+.sp-list{display:flex;flex-wrap:wrap;gap:6px}
+.sp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
+dialog{border:0;border-radius:18px;padding:22px;width:min(92vw,520px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,40,.55)}
+dialog h2{font-family:"Yatra One",Georgia,serif;font-weight:400;margin:0 0 10px;font-size:24px}
+dialog li{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;display:none;max-width:90vw;z-index:50}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.av{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;display:inline-grid;place-items:center;background:var(--line);font-size:12px;font-weight:700;flex-shrink:0}
+
+@page{size:landscape;margin:10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important;color:#14243a!important;font-size:12pt;line-height:1.3;margin:0!important;padding:0!important}
+  .wrap{max-width:none!important;padding:0!important;margin:0!important}
+  header .right,form,.toolbar,.act-icon,.hint,#invBox,button[data-act="back"],#toast,dialog{display:none!important}
+  header{padding:0 0 6px 0!important;border-bottom:1.5px solid #d5d9e3}
+  .border{height:16px}
+  .tree-top-name{color:#b3123a!important;font-size:24pt!important;margin:0 0 12px 0!important;break-inside:avoid}
+  .cols{display:block!important}
+  .tree-stage{
+    background:#fff!important;
+    border:2px solid #e0a526!important;
+    box-shadow:none!important;
+    padding:14px!important;
+    overflow:visible!important
+  }
+  #treeBox{overflow:visible!important;padding:0!important}
+  .ft-tree{min-width:0!important;width:100%!important;transform:scale(0.88);transform-origin:top center}
+  .couple{background:#f9fafc!important;border:1px solid #cbd2df!important;padding:3px 7px!important;break-inside:avoid}
+  .p{background:#fff!important;color:#14243a!important;box-shadow:none!important;padding:2px 8px!important;font-size:11pt!important}
+  .p.m{border-color:#2f6b4f!important;border-left:4px solid #2f6b4f!important}
+  button.p.f{border-color:#b3123a!important;border-left:4px solid #b3123a!important}
+  .rope::before{background:repeating-linear-gradient(-45deg,#e0a526 0px,#e0a526 4px,#b3123a 4px,#b3123a 8px)!important}
+  .rope::after{background:#b3123a!important;border-color:#e0a526!important}
+}
+</style>
+</head>
+<body>
+<div class="border" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#b3123a"/><path d="M24 41V26M24 31L15 23M24 28L33 20M24 26V15" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="15" cy="21" r="4.5" fill="#e0a526"/><circle cx="33" cy="18" r="4.5" fill="#e0a526"/><circle cx="24" cy="12" r="5" fill="#e0a526"/><circle cx="24" cy="41" r="2.5" fill="#fff"/></svg><span class="logo" id="logo"></span></div>
+  <div class="right"><span id="who"></span>
+    <div class="lang" role="group" aria-label="Language"><button id="bEn" aria-pressed="true">English</button><button id="bNe" aria-pressed="false">नेपाली</button></div></div>
+</header>
+<main id="app"></main>
+</div>
+<dialog id="dlg"><div id="dlgBody"></div><p><button class="btn" id="dlgClose"></button></p></dialog>
+<div id="toast" role="status"></div>
+<div class="border" aria-hidden="true"></div>
+
+<script type="module">
+/* OPTIONAL LIVE CLOUD SYNC:
+   Leave FIREBASE_CONFIG null to run 100% offline with Save/Open backup files.
+   To enable live multi-device Google Sign-In & Gmail relative invites, paste your
+   Firebase Web App config object here (apiKey, authDomain, projectId, appId). */
+const FIREBASE_CONFIG = null;
+
+let initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged;
+let getFirestore, collection, doc, where, query, arrayUnion, arrayRemove, onSnapshot, addDoc, updateDoc, deleteDoc;
+
+const KEY = "hamro-vanksawali-data-v2";
+const OLD_KEY = "hamro-vanksawali-data";
+let store = {};
+try {
+  /* Fix: if nothing is saved under the new name yet, carry over the tree saved by the earlier file */
+  store = JSON.parse(localStorage.getItem(KEY) || "null") || JSON.parse(localStorage.getItem(OLD_KEY) || "{}") || {};
+} catch (e) { store = {}; }
+const subs = [];
+let seq = Date.now();
+
+function saveLocal() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); }
+  catch (e) { toast("Storage is full. Please save a backup file."); }
+}
+
+if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
+  const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+  const authMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+  const fsMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+  ({ initializeApp } = appMod);
+  ({ getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = authMod);
+  ({ getFirestore, collection, doc, where, query, arrayUnion, arrayRemove, onSnapshot, addDoc, updateDoc, deleteDoc } = fsMod);
+} else {
+  initializeApp = () => ({});
+  getAuth = () => ({});
+  getFirestore = () => ({});
+  GoogleAuthProvider = class {};
+  signInWithPopup = () => Promise.resolve();
+  signOut = () => Promise.resolve();
+  onAuthStateChanged = (a, cb) => setTimeout(() => cb({ uid: "local", email: "", displayName: "Offline Device" }), 0);
+  collection = (db, ...p) => ({ path: p.join("/") });
+  doc = (db, ...p) => ({ path: p.join("/") });
+  where = (f, o, v) => ({ f, o, v });
+  query = (c, ...w) => ({ path: c.path, w });
+  arrayUnion = (...v) => ({ au: v });
+  arrayRemove = (...v) => ({ ar: v });
+  const snap = q => {
+    const pre = q.path + "/";
+    const ks = Object.keys(store).filter(k =>
+      k.startsWith(pre) && !k.slice(pre.length).includes("/") &&
+      (q.w || []).every(w => (store[k][w.f] || []).includes(w.v))
+    );
+    return { docs: ks.map(k => ({ id: k.slice(pre.length), data: () => JSON.parse(JSON.stringify(store[k])) })) };
+  };
+  const notify = () => subs.forEach(s => s.cb(snap(s.q)));
+  window.__hvNotify = notify;
+  onSnapshot = (q, cb) => {
+    const s = { q, cb };
+    subs.push(s);
+    setTimeout(() => cb(snap(q)), 0);
+    return () => { const i = subs.indexOf(s); if (i >= 0) subs.splice(i, 1); };
+  };
+  addDoc = (c, d) => { const id = "d" + (++seq); store[c.path + "/" + id] = d; saveLocal(); notify(); return Promise.resolve({ id }); };
+  updateDoc = (r, d) => {
+    const o = store[r.path];
+    if (!o) return Promise.resolve();
+    for (const k in d) {
+      const v = d[k];
+      if (v && v.au) o[k] = [...new Set([...(o[k] || []), ...v.au])];
+      else if (v && v.ar) o[k] = (o[k] || []).filter(x => !v.ar.includes(x));
+      else o[k] = v;
+    }
+    saveLocal(); notify(); return Promise.resolve();
+  };
+  deleteDoc = r => { delete store[r.path]; saveLocal(); notify(); return Promise.resolve(); };
+}
+
+const isCloud = Boolean(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey);
+
+function exportData() {
+  const payload = isCloud ? buildCloudSnapshot() : store;
+  const b = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = "hamro-vanksawali-backup.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function buildCloudSnapshot() {
+  const out = {};
+  if (cur) {
+    out["families/" + cur.id] = { name: cur.name, owner: cur.owner, members: cur.members, invited: cur.invited || [] };
+    mem.forEach(m => { const { id, ...rest } = m; out["families/" + cur.id + "/people/" + id] = rest; });
+  }
+  return out;
+}
+
+const L = {
+  en: {
+    logo: "Hamro Vanksawali", exportB: "Save backup", importB: "Open backup", imported: "Backup opened.", badFile: "This file could not be opened.",
+    local: "Offline mode: saved on this device. Use \u201cSave backup\u201d to share with relatives or switch devices.",
+    cloudNote: "Cloud sync active: changes update live for invited relatives.",
+    load: "Loading\u2026", welcome: "Keep your family tree safe and share it with your relatives.",
+    signIn: "Sign in with Google", signOut: "Sign out",
+    inApp: "If sign-in fails, open this link in Chrome or Safari, not inside WhatsApp or Facebook.",
+    families: "Your families", famPh: "e.g. Thapa Magar Parivar", addFam: "Add family",
+    empty: "No families yet. Add your first family name above.", invites: "Invitations", join: "Join", back: "All families",
+    add: "Add a person", edit: "Edit person", update: "Save changes", cancel: "Cancel",
+    name: "Name", gender: "Gender", m: "Male", f: "Female", father: "Father", mother: "Mother",
+    spouse: "Add husband or wife", spouses: "Spouses", none: "None", born: "Born (BS year)", photo: "Photo (optional)",
+    bf: "Birth family (Maiti for women), if he or she married in", bfF: "Father\u2019s name", bfM: "Mother\u2019s name",
+    bfS: "Brothers and sisters (comma separated)", save: "Add person",
+    emptyTree: "No people yet. Add the oldest person you know first.",
+    hint: "Click anyone\u2019s name to see their birth family (Maiti for women). Use \u270e to edit.",
+    her: "birth family", herM: "birth family", close: "Close", noBf: "No birth family added yet.", parents: "Parents", sibs: "Brothers and sisters",
+    b: "b.", del: "Delete", conf: "Delete this person and unlink their connections?",
+    inv: "Invite a relative (Gmail address)", invPh: "relative@gmail.com", send: "Invite", pend: "Invited, not joined yet",
+    ro: "You do not have permission to do that.", err: "Something went wrong. Please try again.",
+    searchPh: "Search name or birth year\u2026", print: "Print / PDF", membersCount: "members", saved: "Saved."
+  },
+  ne: {
+    logo: "हाम्रो वंशावली", exportB: "ब्याकअप सेभ", importB: "ब्याकअप खोल्नुहोस्", imported: "ब्याकअप खुल्यो।", badFile: "यो फाइल खोल्न सकिएन।",
+    local: "अफलाइन मोड: यही डिभाइसमा सेभ हुन्छ। आफन्तलाई पठाउन \u201cब्याकअप सेभ\u201d प्रयोग गर्नुहोस्।",
+    cloudNote: "क्लाउड सिङ्क सक्रिय छ: निमन्त्रित आफन्तहरूले तुरुन्तै देख्न सक्छन्।",
+    load: "लोड हुँदैछ\u2026", welcome: "आफ्नो वंशावली सुरक्षित राख्नुहोस् र आफन्तसँग बाँड्नुहोस्।",
+    signIn: "Google बाट साइन इन गर्नुहोस्", signOut: "साइन आउट",
+    inApp: "साइन इन नभए यो लिङ्क WhatsApp वा Facebook भित्र होइन, Chrome वा Safari मा खोल्नुहोस्।",
+    families: "तपाईंका परिवार", famPh: "जस्तै: थापा मगर परिवार", addFam: "परिवार थप्नुहोस्",
+    empty: "अहिलेसम्म परिवार छैन। माथि पहिलो परिवारको नाम थप्नुहोस्।", invites: "निमन्त्रणा", join: "सामेल हुनुहोस्", back: "सबै परिवार",
+    add: "सदस्य थप्नुहोस्", edit: "सदस्य सच्याउनुहोस्", update: "परिवर्तन सेभ गर्नुहोस्", cancel: "रद्द गर्नुहोस्",
+    name: "नाम", gender: "लिङ्ग", m: "पुरुष", f: "महिला", father: "बुबा", mother: "आमा",
+    spouse: "श्रीमान् वा श्रीमती थप्नुहोस्", spouses: "जीवनसाथी", none: "कोही छैन", born: "जन्म (वि.सं. साल)", photo: "फोटो (ऐच्छिक)",
+    bf: "विवाह गरेर आएका भए जन्म परिवार (महिलाको माइती)", bfF: "बुबाको नाम", bfM: "आमाको नाम",
+    bfS: "दाजुभाइ दिदीबहिनी (अल्पविरामले छुट्याउनुहोस्)", save: "सदस्य थप्नुहोस्",
+    emptyTree: "अहिलेसम्म कोही छैनन्। सबैभन्दा जेठो सदस्यबाट सुरु गर्नुहोस्।",
+    hint: "कसैको नाममा थिचेर उनको जन्म परिवार (महिलाको माइती) हेर्नुहोस्। सच्याउन \u270e थिच्नुहोस्।",
+    her: "को माइती परिवार", herM: "को जन्म परिवार", close: "बन्द गर्नुहोस्", noBf: "माइती परिवार अझै थपिएको छैन।", parents: "बुबाआमा", sibs: "दाजुभाइ दिदीबहिनी",
+    b: "जन्म", del: "मेटाउनुहोस्", conf: "यो सदस्य मेटाउने?",
+    inv: "आफन्तलाई बोलाउनुहोस् (Gmail ठेगाना)", invPh: "relative@gmail.com", send: "बोलाउनुहोस्", pend: "बोलाइएको, अझै सामेल भएको छैन",
+    ro: "तपाईंलाई यो गर्ने अनुमति छैन।", err: "केही गडबड भयो। फेरि प्रयास गर्नुहोस्।",
+    searchPh: "नाम वा जन्म साल खोज्नुहोस्\u2026", print: "प्रिन्ट / PDF", membersCount: "सदस्य", saved: "सेभ भयो।"
+  }
+};
+
+const appFb = initializeApp(FIREBASE_CONFIG || {});
+const auth = getAuth(appFb);
+const db = getFirestore(appFb);
+
+let lang = "en", user = null, known = false, fams = [], invs = [], cur = null, mem = [], unsubP = null, unsubF = [];
+let editingId = null, editSpouses = [], searchTerm = "";
+
+const $ = s => document.querySelector(s), app = $("#app");
+const t = k => L[lang][k] || k;
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const getSpouses = p => Array.isArray(p.spouses) ? p.spouses : (p.spouse ? [p.spouse] : []);
+
+function toast(m) {
+  const e = $("#toast"); e.textContent = m; e.style.display = "block";
+  clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = "none", 4000);
+}
+function fail(e) { console.error(e); toast(e && e.code === "permission-denied" ? t("ro") : t("err")); }
+const mail = () => ((user && user.email) || "").toLowerCase();
+const peopleCol = () => collection(db, "families", cur.id, "people");
+const personDoc = id => doc(db, "families", cur.id, "people", id);
+
+function chrome() {
+  $("#logo").textContent = t("logo");
+  $("#dlgClose").textContent = t("close");
+  $("#bEn").setAttribute("aria-pressed", lang === "en");
+  $("#bNe").setAttribute("aria-pressed", lang === "ne");
+  let rightHtml = '<button class="link" data-act="export">' + t("exportB") + '</button> <button class="link" data-act="import">' + t("importB") + "</button>";
+  if (isCloud && user) rightHtml += ' <button class="link" data-act="logout">' + t("signOut") + "</button>";
+  $("#who").innerHTML = rightHtml;
+}
+
+function render() {
+  chrome();
+  if (!known) { app.innerHTML = '<p class="msg">' + t("load") + "</p>"; return; }
+  if (!user) {
+    app.innerHTML = '<div class="msg"><h1>' + t("logo") + "</h1><p>" + t("welcome") + '</p><button class="btn" data-act="login">' + t("signIn") + '</button><p class="hint">' + t("inApp") + "</p></div>";
+    return;
+  }
+  if (!cur) {
+    let h = "";
+    if (isCloud && invs.length) {
+      h += "<h1>" + t("invites") + '</h1><div class="grid">' + invs.map(f => '<div class="card"><span>' + esc(f.name) + '</span><button class="btn" data-act="join" data-id="' + esc(f.id) + '">' + t("join") + "</button></div>").join("") + "</div>";
+    }
+    h += "<h1>" + t("families") + '</h1><div class="row"><input id="fname" placeholder="' + esc(t("famPh")) + '" maxlength="60"><button class="btn" data-act="addFam">' + t("addFam") + '</button></div><p class="hint">' + (isCloud ? t("cloudNote") : t("local")) + '</p><div class="grid">';
+    h += fams.map(f => '<button class="card" data-act="open" data-id="' + esc(f.id) + '"><span>' + esc(f.name) + "</span><span>\u2192</span></button>").join("") || '<p class="msg">' + t("empty") + "</p>";
+    app.innerHTML = h + "</div>";
+    return;
+  }
+
+  app.innerHTML =
+    '<button class="link" data-act="back">\u2190 ' + t("back") + "</button>" +
+    '<div class="cols"><section>' +
+      '<div class="toolbar"><input id="searchBox" type="search" value="' + esc(searchTerm) + '" placeholder="' + esc(t("searchPh")) + '"><span class="badge" id="memCount">0 ' + t("membersCount") + '</span><button type="button" class="btn sec" data-act="print">' + t("print") + "</button></div>" +
+      '<div class="tree-stage">' +
+        '<div class="tree-top-name">' + esc(cur.name) + "</div>" +
+        '<div id="treeBox"></div>' +
+      "</div>" +
+      '<p class="hint">' + t("hint") + '</p><div id="invBox"></div>' +
+    "</section>" +
+    '<form id="pf" class="form">' +
+      '<div class="form-head"><strong id="formTitle">' + t("add") + '</strong><button type="button" class="link" id="cancelEdit" hidden>' + t("cancel") + "</button></div>" +
+      "<label>" + t("name") + '<input id="pn" required maxlength="60"></label>' +
+      "<label>" + t("gender") + '<select id="pg"><option value="m">' + t("m") + '</option><option value="f">' + t("f") + "</option></select></label>" +
+      "<label>" + t("born") + '<input id="pb" inputmode="numeric" maxlength="4"></label>' +
+      "<label>" + t("photo") + '<input id="pp" type="file" accept="image/*"></label>' +
+      "<label>" + t("father") + '<select id="pfa"></select></label>' +
+      "<label>" + t("mother") + '<select id="pmo"></select></label>' +
+      '<div id="spChips" class="sp-list"></div>' +
+      "<label>" + t("spouse") + '<select id="psp"></select></label>' +
+      '<fieldset id="bf"><legend>' + t("bf") + '</legend><input id="bf1" placeholder="' + esc(t("bfF")) + '" maxlength="60"><input id="bf2" placeholder="' + esc(t("bfM")) + '" maxlength="60"><input id="bf3" placeholder="' + esc(t("bfS")) + '" maxlength="200"></fieldset>' +
+      '<button class="btn" id="submitBtn" type="submit">' + t("save") + "</button>" +
+    "</form></div>";
+
+  draw();
+  setWatermark();
+  drawInvite();
+  if (editingId) populateEditForm(editingId);
+}
+
+function setWatermark() {
+  const st = $(".tree-stage");
+  if (!st || !cur) return;
+  const name = cur.name || "", fs = 30, w = Math.max(280, Math.round(name.length * fs * 0.65) + 80), h = 110;
+  const col = (getComputedStyle(document.documentElement).getPropertyValue("--crimson") || "#b3123a").trim();
+  const x = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + (h * 2) + '"><g font-family="Georgia, Noto Serif Devanagari, Mukta, serif" font-size="' + fs + '" font-weight="700" fill="' + col + '" fill-opacity="0.12" text-anchor="middle">' +
+    '<text x="' + (w / 2) + '" y="' + (h / 2 + 10) + '">' + x(name) + "</text>" +
+    '<text x="0" y="' + (h * 1.5 + 10) + '">' + x(name) + "</text>" +
+    '<text x="' + w + '" y="' + (h * 1.5 + 10) + '">' + x(name) + "</text></g></svg>";
+  st.style.setProperty("--wm", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+}
+if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (cur) setWatermark(); });
+
+function drawInvite() {
+  const b = $("#invBox");
+  if (!b || !isCloud || !cur || cur.owner !== user.uid) return;
+  const pend = cur.invited || [];
+  b.innerHTML = '<div class="form" style="margin-top:14px"><strong>' + t("inv") + '</strong><div class="row" style="margin:0"><input id="ie" type="email" placeholder="' + esc(t("invPh")) + '"><button class="btn" data-act="invite">' + t("send") + "</button></div>" +
+    (pend.length ? '<p class="hint" style="margin:4px 0">' + t("pend") + ":</p>" + pend.map(e => '<div>' + esc(e) + ' <button class="act-icon" data-act="uninvite" data-id="' + esc(e) + '" aria-label="' + esc(t("del")) + '">\u00d7</button></div>').join("") : "") + "</div>";
+}
+
+function opts(sel, gen, excludeId) {
+  const el = $(sel);
+  if (!el) return;
+  const v = el.value;
+  el.innerHTML = '<option value="">' + t("none") + "</option>" +
+    mem.filter(m => m.id !== excludeId && (!gen || m.gender === gen))
+       .map(m => '<option value="' + esc(m.id) + '">' + esc(m.name) + (m.born ? " (" + esc(m.born) + ")" : "") + "</option>").join("");
+  el.value = v;
+}
+
+function renderSpouseChips() {
+  const box = $("#spChips");
+  if (!box) return;
+  const by = Object.fromEntries(mem.map(m => [m.id, m]));
+  box.innerHTML = editSpouses.filter(id => by[id]).map(id =>
+    '<span class="sp-chip">' + esc(by[id].name) + ' <button type="button" class="act-icon" data-rm-sp="' + esc(id) + '">\u00d7</button></span>'
+  ).join("");
+}
+
+function populateEditForm(id) {
+  const p = mem.find(m => m.id === id);
+  if (!p) { resetForm(); return; }
+  editingId = id;
+  editSpouses = [...getSpouses(p)];
+  $("#formTitle").textContent = t("edit");
+  $("#submitBtn").textContent = t("update");
+  $("#cancelEdit").hidden = false;
+  $("#pn").value = p.name || "";
+  $("#pg").value = p.gender || "m";
+  $("#pb").value = p.born || "";
+  opts("#pfa", "m", id);
+  opts("#pmo", "f", id);
+  opts("#psp", null, id);
+  $("#pfa").value = p.father || "";
+  $("#pmo").value = p.mother || "";
+  $("#psp").value = "";
+  renderSpouseChips();
+  $("#bf1").value = (p.bf && p.bf.f) || "";
+  $("#bf2").value = (p.bf && p.bf.m) || "";
+  $("#bf3").value = (p.bf && p.bf.s) || "";
+}
+
+function resetForm() {
+  editingId = null;
+  editSpouses = [];
+  if (!$("#pf")) return;
+  $("#pf").reset();
+  $("#formTitle").textContent = t("add");
+  $("#submitBtn").textContent = t("save");
+  $("#cancelEdit").hidden = true;
+  renderSpouseChips();
+  opts("#pfa", "m");
+  opts("#pmo", "f");
+  opts("#psp");
+}
+
+function draw() {
+  const box = $("#treeBox");
+  if (!box) return;
+  const countEl = $("#memCount");
+  if (countEl) countEl.textContent = mem.length + " " + t("membersCount");
+
+  opts("#pfa", "m", editingId);
+  opts("#pmo", "f", editingId);
+  opts("#psp", null, editingId);
+
+  const by = {}, seen = {};
+  mem.forEach(m => by[m.id] = m);
+  const byParent = {};
+  mem.forEach(m => [m.father, m.mother].forEach(pid => { if (pid) (byParent[pid] = byParent[pid] || []).push(m); }));
+  const q = searchTerm.trim().toLowerCase();
+
+  const hasParent = p => (p.father && by[p.father]) || (p.mother && by[p.mother]);
+  const isRoot = p => {
+    if (hasParent(p)) return false;
+    const sps = getSpouses(p).map(id => by[id]).filter(Boolean);
+    if (!sps.length) return true;
+    if (sps.some(hasParent)) return false;
+    return sps.every(s => p.id < s.id);
+  };
+
+  const card = p => {
+    const f = p.gender === "f";
+    const b = p.born ? "<small>" + t("b") + " " + esc(p.born) + "</small>" : "";
+    const hit = q && ((p.name || "").toLowerCase().includes(q) || (p.born || "").includes(q)) ? " hit" : "";
+    const av = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo || "")
+      ? '<img class="av" alt="" src="' + p.photo + '">'
+      : '<span class="av">' + esc((p.name || "?").charAt(0)) + "</span>";
+    const c = f
+      ? '<button type="button" class="p f' + hit + '" data-act="her" data-id="' + esc(p.id) + '">' + av + esc(p.name) + b + "</button>"
+      : '<button type="button" class="p m' + hit + '" data-act="her" data-id="' + esc(p.id) + '">' + av + esc(p.name) + b + "</button>";
+    const canEdit = p.by === user.uid || cur.owner === user.uid;
+    const actions = canEdit
+      ? '<button type="button" class="act-icon" data-act="edit" data-id="' + esc(p.id) + '" title="' + esc(t("edit")) + '">\u270e</button>' +
+        '<button type="button" class="act-icon" data-act="del" data-id="' + esc(p.id) + '" aria-label="' + esc(t("del")) + '">\u00d7</button>'
+      : "";
+    return '<span class="p-wrap">' + c + actions + "</span>";
+  };
+
+  const node = p => {
+    if (seen[p.id]) return "";
+    seen[p.id] = 1;
+    const sps = getSpouses(p).map(id => by[id]).filter(s => s && !seen[s.id]);
+    sps.forEach(s => seen[s.id] = 1);
+    const parentIds = [p.id, ...sps.map(s => s.id)];
+    const kids = [...new Set(parentIds.flatMap(i => byParent[i] || []))].filter(c => !seen[c.id]);
+    return '<li><div class="ft-node"><div class="couple">' + card(p) + sps.map(s => '<span class="rope" aria-hidden="true"></span>' + card(s)).join("") + "</div></div>" +
+      (kids.length ? "<ul>" + kids.map(node).join("") + "</ul>" : "") + "</li>";
+  };
+
+  const roots = mem.filter(isRoot);
+  const html = roots.map(node).join("") + mem.filter(m => !seen[m.id]).map(node).join("");
+  box.innerHTML = html ? '<div class="ft-tree"><ul class="ft-roots">' + html + "</ul></div>" : '<p class="hint">' + t("emptyTree") + "</p>";
+}
+
+function her(id) {
+  const p = mem.find(m => m.id === id);
+  if (!p) return;
+  const f = mem.find(m => m.id === p.father), mo = mem.find(m => m.id === p.mother), bf = p.bf || {};
+  let h = "";
+  let sibs = mem.filter(m => m.id !== p.id && ((p.father && m.father === p.father) || (p.mother && m.mother === p.mother))).map(m => m.name);
+  const list = a => "<ul>" + a.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+  if (f || mo) h += "<strong>" + t("parents") + "</strong>" + list([f, mo].filter(Boolean).map(x => x.name));
+  else if (bf.f || bf.m) {
+    h += "<strong>" + t("parents") + "</strong>" + list([bf.f, bf.m].filter(Boolean));
+    sibs = (bf.s || "").split(",").map(x => x.trim()).filter(Boolean);
+  }
+  if (sibs.length) h += "<strong>" + t("sibs") + "</strong>" + list(sibs);
+  if (!h) h = '<p class="hint">' + t("noBf") + "</p>";
+  $("#dlgBody").innerHTML = "<h2>" + esc(p.name) + (lang === "ne" ? "" : "\u2019s ") + t(p.gender === "f" ? "her" : "herM") + "</h2>" + h;
+  $("#dlg").showModal();
+}
+
+function listen() {
+  unsubF.forEach(f => f()); unsubF = [];
+  unsubF.push(onSnapshot(query(collection(db, "families"), where("members", "array-contains", user.uid)), s => {
+    fams = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    if (cur) { const c = fams.find(f => f.id === cur.id); if (c) { cur = c; drawInvite(); } }
+    else render();
+  }, fail));
+  if (isCloud && mail()) {
+    unsubF.push(onSnapshot(query(collection(db, "families"), where("invited", "array-contains", mail())), s => {
+      invs = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(f => (f.members || []).indexOf(user.uid) < 0);
+      if (!cur) render();
+    }, fail));
+  }
+}
+
+function openFam(id, fallback) {
+  cur = fams.find(f => f.id === id) || fallback;
+  if (!cur) return;
+  mem = []; editingId = null; editSpouses = []; searchTerm = "";
+  render();
+  unsubP = onSnapshot(peopleCol(), s => {
+    mem = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (+a.born || 9999) - (+b.born || 9999));
+    draw();
+  }, fail);
+}
+
+async function deleteAndCleanPerson(id) {
+  const updates = [];
+  mem.forEach(m => {
+    if (m.id === id) return;
+    const patch = {};
+    if (m.father === id) patch.father = "";
+    if (m.mother === id) patch.mother = "";
+    const sps = getSpouses(m);
+    if (sps.includes(id)) {
+      patch.spouses = sps.filter(x => x !== id);
+      patch.spouse = patch.spouses[0] || "";
+    }
+    if (Object.keys(patch).length) updates.push(updateDoc(personDoc(m.id), patch));
+  });
+  await Promise.all(updates);
+  await deleteDoc(personDoc(id));
+  if (editingId === id) resetForm();
+}
+
+function shrink(file) {
+  return new Promise(res => {
+    const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = 96;
+      const s = Math.min(im.width, im.height);
+      c.getContext("2d").drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 96, 96);
+      URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", .8));
+    };
+    im.onerror = () => res("");
+    im.src = u;
+  });
+}
+
+document.addEventListener("click", e => {
+  const rmSp = e.target.closest("[data-rm-sp]");
+  if (rmSp) {
+    editSpouses = editSpouses.filter(id => id !== rmSp.dataset.rmSp);
+    renderSpouseChips();
+    return;
+  }
+  if (e.target.id === "cancelEdit") { resetForm(); return; }
+
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const a = b.dataset.act, id = b.dataset.id;
+
+  if (a === "login") signInWithPopup(auth, new GoogleAuthProvider()).catch(fail);
+  else if (a === "logout") signOut(auth).catch(fail);
+  else if (a === "export") exportData();
+  else if (a === "import") $("#imp").click();
+  else if (a === "print") window.print();
+  else if (a === "open") openFam(id);
+  else if (a === "back") { if (unsubP) unsubP(); unsubP = null; cur = null; editingId = null; render(); }
+  else if (a === "join") updateDoc(doc(db, "families", id), { members: arrayUnion(user.uid) }).catch(fail);
+  else if (a === "addFam") {
+    const n = $("#fname").value.trim();
+    if (!n) return;
+    addDoc(collection(db, "families"), { name: n, owner: user.uid, members: [user.uid], invited: [] })
+      .then(r => openFam(r.id, { id: r.id, name: n, owner: user.uid, members: [user.uid], invited: [] }))
+      .catch(fail);
+  }
+  else if (a === "invite") {
+    const m = $("#ie").value.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(m)) return;
+    updateDoc(doc(db, "families", cur.id), { invited: arrayUnion(m) }).catch(fail);
+  }
+  else if (a === "uninvite") updateDoc(doc(db, "families", cur.id), { invited: arrayRemove(id) }).catch(fail);
+  else if (a === "her") her(id);
+  else if (a === "edit") populateEditForm(id);
+  else if (a === "del" && confirm(t("conf"))) deleteAndCleanPerson(id).catch(fail);
+});
+
+document.addEventListener("input", e => {
+  if (e.target.id === "searchBox") {
+    searchTerm = e.target.value;
+    draw();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "fname") {
+    e.preventDefault();
+    $('[data-act="addFam"]').click();
+  }
+});
+
+document.addEventListener("change", e => {
+  if (e.target.id === "psp" && e.target.value) {
+    if (!editSpouses.includes(e.target.value)) editSpouses.push(e.target.value);
+    e.target.value = "";
+    renderSpouseChips();
+  }
+});
+
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  const n = $("#pn").value.trim();
+  if (!n) return;
+
+  const pickedSp = $("#psp").value;
+  const finalSpouses = [...new Set([...editSpouses, ...(pickedSp ? [pickedSp] : [])])];
+  const existing = editingId ? mem.find(m => m.id === editingId) : null;
+
+  const d = {
+    name: n,
+    gender: $("#pg").value,
+    born: $("#pb").value.trim(),
+    father: $("#pfa").value,
+    mother: $("#pmo").value,
+    spouses: finalSpouses,
+    spouse: finalSpouses[0] || "",
+    by: existing ? existing.by : user.uid,
+    photo: existing ? (existing.photo || "") : ""
+  };
+  d.bf = { f: $("#bf1").value.trim(), m: $("#bf2").value.trim(), s: $("#bf3").value.trim() };
+
+  try {
+    const file = $("#pp").files[0];
+    if (file) d.photo = await shrink(file);
+
+    let targetId = editingId;
+    if (editingId) {
+      await updateDoc(personDoc(editingId), d);
+      const oldSpouses = getSpouses(existing);
+      for (const oldId of oldSpouses) {
+        if (!finalSpouses.includes(oldId)) {
+          const spObj = mem.find(m => m.id === oldId);
+          if (spObj) {
+            const nextSps = getSpouses(spObj).filter(x => x !== editingId);
+            await updateDoc(personDoc(oldId), { spouses: nextSps, spouse: nextSps[0] || "" });
+          }
+        }
+      }
+    } else {
+      const res = await addDoc(peopleCol(), d);
+      targetId = res.id;
+    }
+
+    for (const spId of finalSpouses) {
+      const spObj = mem.find(m => m.id === spId);
+      if (spObj) {
+        const nextSps = [...new Set([...getSpouses(spObj), targetId])];
+        await updateDoc(personDoc(spId), { spouses: nextSps, spouse: nextSps[0] || "" });
+      }
+    }
+
+    resetForm();
+    toast(t("saved"));
+  } catch (err) {
+    fail(err);
+  }
+});
+
+$("#dlgClose").addEventListener("click", () => $("#dlg").close());
+$("#bEn").addEventListener("click", () => { lang = "en"; document.documentElement.lang = "en"; render(); });
+$("#bNe").addEventListener("click", () => { lang = "ne"; document.documentElement.lang = "ne"; render(); });
+
+const imp = document.createElement("input");
+imp.type = "file"; imp.id = "imp"; imp.accept = ".json,application/json"; imp.hidden = true;
+document.body.appendChild(imp);
+imp.addEventListener("change", () => {
+  const f = imp.files[0];
+  if (!f) return;
+  f.text().then(async x => {
+    const o = JSON.parse(x);
+    if (!o || typeof o !== "object") throw 0;
+    const validKeys = Object.keys(o).filter(k => /^families\/[\w-]+(\/people\/[\w-]+)?$/.test(k) && o[k] && typeof o[k] === "object");
+    if (!validKeys.length) throw 0;
+
+    if (!isCloud) {
+      validKeys.forEach(k => store[k] = o[k]);
+      saveLocal();
+      window.__hvNotify();
+    } else if (cur) {
+      const pk = validKeys.filter(k => k.includes("/people/"));
+      const map = {};
+      for (const k of pk) {
+        const r = await addDoc(peopleCol(), { ...o[k], father: "", mother: "", spouse: "", spouses: [], by: user.uid });
+        map[k.split("/").pop()] = r.id;
+      }
+      for (const k of pk) {
+        const src = o[k], nid = map[k.split("/").pop()];
+        const sp = getSpouses(src).map(x => map[x]).filter(Boolean);
+        await updateDoc(personDoc(nid), { father: map[src.father] || "", mother: map[src.mother] || "", spouses: sp, spouse: sp[0] || "" });
+      }
+    }
+    toast(t("imported"));
+  }).catch(() => toast(t("badFile")));
+  imp.value = "";
+});
+
+render();
+onAuthStateChanged(auth, u => {
+  user = u; known = true;
+  if (u) listen();
+  else { unsubF.forEach(f => f()); unsubF = []; if (unsubP) unsubP(); fams = []; invs = []; cur = null; mem = []; }
+  render();
+});
+</script>
+</body>
+</html>
