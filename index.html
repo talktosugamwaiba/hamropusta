@@ -1,192 +1,107 @@
-Here is the updated **`Hamro Pusta`** (`index.html`) elevated with a **heritage heirloom aesthetic**—adding **Cormorant Garamond** and **Tiro Devanagari Hindi** to the font stack, subtle woven parchment/silk depth, refined gold-leaf borders, tactile glass-like member cards, and smoother 3D branch transitions while preserving every feature and language toggle.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hamro Pusta</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Karma:wght@500;600;700&family=Mukta:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap">
+<meta name="description" content="Hamro Pusta: build and share your family tree (vanshavali) in Nepali and English.">
+<meta name="theme-color" content="#a80f35">
+<meta property="og:title" content="Hamro Pusta">
+<meta property="og:description" content="Build and share your family tree in Nepali and English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23a80f35'/%3E%3Cpath d='M24 41V26M24 31L15 23M24 28L33 20M24 26V15' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='15' cy='21' r='4.5' fill='%23e0a526'/%3E%3Ccircle cx='33' cy='18' r='4.5' fill='%23e0a526'/%3E%3Ccircle cx='24' cy='12' r='5' fill='%23e0a526'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karma:wght@500;600;700&family=Mukta:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap">
 <style>
 :root{
-  --bg:#f5f2eb;--surface:#fcfbf8;--ink:#132238;--muted:#58657c;
-  --crimson:#a80f35;--leaf:#275e45;--gold:#d6991c;--line:#ded8ca;
-  --shadow-sm:0 2px 8px rgba(19,34,56,.06),0 1px 2px rgba(19,34,56,.04);
-  --shadow-md:0 12px 28px rgba(19,34,56,.10),0 4px 10px rgba(214,153,28,.08);
-  --shadow-lg:0 22px 44px rgba(19,34,56,.15),0 0 0 1px rgba(214,153,28,.25);
-  --font-display:"Yatra One","Cormorant Garamond",Georgia,serif;
-  --font-heading:"Rozha One","Cormorant Garamond",Georgia,serif;
-  --font-body:"Mukta","Plus Jakarta Sans",system-ui,sans-serif;
-  --font-node:"Karma","Tiro Devanagari Hindi","Cormorant Garamond",Georgia,serif;
-  --font-ui:"Plus Jakarta Sans","Mukta",system-ui,sans-serif;
+  --bg:#f6f7fa;--surface:#fff;--ink:#14243a;--muted:#55627a;
+  --crimson:#b3123a;--leaf:#2f6b4f;--gold:#e0a526;--line:#d5d9e3;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c1524;--surface:#142138;--ink:#f2efe9;--muted:#9aa9c4;
-  --crimson:#ff6387;--leaf:#6fd1a2;--gold:#f2be49;--line:#273856;
-  --shadow-sm:0 2px 8px rgba(0,0,0,.28);
-  --shadow-md:0 14px 30px rgba(0,0,0,.38),0 0 0 1px rgba(242,190,73,.12);
-  --shadow-lg:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(242,190,73,.22)
+  --bg:#0f1a2b;--surface:#172640;--ink:#eef1f7;--muted:#9fadc6;
+  --crimson:#ff5c82;--leaf:#6fcf9f;--gold:#f0bb48;--line:#2b3c5a
 }}
 :root[data-theme="dark"]{
-  --bg:#0c1524;--surface:#142138;--ink:#f2efe9;--muted:#9aa9c4;
-  --crimson:#ff6387;--leaf:#6fd1a2;--gold:#f2be49;--line:#273856;
-  --shadow-sm:0 2px 8px rgba(0,0,0,.28);
-  --shadow-md:0 14px 30px rgba(0,0,0,.38),0 0 0 1px rgba(242,190,73,.12);
-  --shadow-lg:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(242,190,73,.22)
+  --bg:#0f1a2b;--surface:#172640;--ink:#eef1f7;--muted:#9fadc6;
+  --crimson:#ff5c82;--leaf:#6fcf9f;--gold:#f0bb48;--line:#2b3c5a
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb,var(--gold) 10%,transparent) 0%, transparent 60%),
-    var(--bg);
-  color:var(--ink);
-  font-family:var(--font-body);
-  font-size:18px;
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Mukta",system-ui,sans-serif;font-size:18px;line-height:1.5}
 
 .border{
   height:28px;
-  box-shadow:0 2px 10px rgba(0,0,0,.12);
-  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'><rect width='64' height='28' fill='%23a80f35'/><rect y='0' width='64' height='3' fill='%23e0a526'/><rect y='25' width='64' height='3' fill='%23e0a526'/><path d='M16 3L29 14L16 25L3 14Z' fill='%23e0a526'/><path d='M16 7L24 14L16 21L8 14Z' fill='%23a80f35'/><circle cx='16' cy='14' r='3' fill='%23fcfbf8'/><path d='M48 3L61 14L48 25L35 14Z' fill='%23275e45'/><path d='M48 7L56 14L48 21L40 14Z' fill='%23e0a526'/><circle cx='48' cy='14' r='3' fill='%23132238'/></svg>") repeat-x left center
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'><rect width='64' height='28' fill='%23b3123a'/><rect y='0' width='64' height='3' fill='%23e0a526'/><rect y='25' width='64' height='3' fill='%23e0a526'/><path d='M16 3L29 14L16 25L3 14Z' fill='%23e0a526'/><path d='M16 7L24 14L16 21L8 14Z' fill='%23b3123a'/><circle cx='16' cy='14' r='3' fill='%23fff'/><path d='M48 3L61 14L48 25L35 14Z' fill='%232f6b4f'/><path d='M48 7L56 14L48 21L40 14Z' fill='%23e0a526'/><circle cx='48' cy='14' r='3' fill='%2314243a'/></svg>") repeat-x left center
 }
 
-.wrap{max-width:1220px;margin:0 auto;padding:0 22px 52px}
-header{
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-  padding:18px 0;
-  border-bottom:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));
-  margin-bottom:12px
-}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{width:44px;height:44px;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--crimson) 28%,transparent))}
-.logo{
-  font-family:var(--font-display);font-size:27px;
-  background:linear-gradient(135deg,var(--crimson),color-mix(in srgb,var(--gold) 70%,var(--crimson)));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  letter-spacing:.01em
-}
-.right{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--font-ui);font-size:14px;color:var(--muted)}
-.lang{
-  display:flex;border:1.5px solid color-mix(in srgb,var(--gold) 65%,var(--ink));
-  border-radius:999px;overflow:hidden;font-family:var(--font-ui);background:var(--surface);box-shadow:var(--shadow-sm)
-}
-.lang button{font:inherit;font-size:13px;font-weight:700;background:none;color:var(--ink);border:0;padding:6px 15px;cursor:pointer;transition:background .2s ease,color .2s ease}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 44px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px}
+.logo{font-family:"Yatra One",Georgia,serif;font-size:24px;color:var(--crimson)}
+.right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:15px;font-weight:600;background:none;color:var(--ink);border:0;padding:5px 14px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h1{font-family:var(--font-heading);font-weight:400;font-size:clamp(30px,5vw,44px);margin:10px 0 18px;letter-spacing:.01em}
-.msg{
-  background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 6%,var(--surface)),var(--surface));
-  border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));
-  border-radius:18px;padding:24px;color:var(--muted);box-shadow:var(--shadow-md)
-}
+h1{font-family:"Yatra One",Georgia,serif;font-weight:400;font-size:clamp(28px,5vw,42px);margin:8px 0 16px}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-input,select{
-  font:inherit;padding:10px 13px;border:1.5px solid var(--line);border-radius:11px;
-  background:var(--surface);color:var(--ink);min-width:0;box-shadow:var(--shadow-sm);
-  transition:border-color .2s ease,box-shadow .2s ease
-}
-input:hover,select:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
 .row input{flex:1 1 220px}
-.btn{
-  font-family:var(--font-ui);font-weight:700;font-size:14px;letter-spacing:.02em;
-  background:linear-gradient(135deg,var(--crimson),color-mix(in srgb,var(--crimson) 78%,#2b0510));
-  color:#fff;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
-  border-radius:11px;padding:11px 22px;cursor:pointer;box-shadow:var(--shadow-sm);
-  transition:transform .18s ease,box-shadow .2s ease,filter .2s ease
-}
-.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);filter:brightness(1.04)}
-.btn:active{transform:translateY(0)}
-.btn.sec{
-  background:var(--surface);color:var(--ink);
-  border:1.5px solid color-mix(in srgb,var(--gold) 45%,var(--line))
-}
-.link{
-  font-family:var(--font-ui);font-size:14px;background:none;border:0;
-  color:var(--crimson);font-weight:700;cursor:pointer;padding:2px 4px;border-radius:6px;
-  transition:color .2s ease,background .2s ease
-}
-.link:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.card{
-  font-family:var(--font-node);font-size:21px;font-weight:600;text-align:left;
-  background:linear-gradient(155deg,color-mix(in srgb,var(--gold) 8%,var(--surface)),var(--surface));
-  color:var(--ink);border:1.5px solid color-mix(in srgb,var(--leaf) 70%,var(--gold));
-  border-radius:16px;padding:20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-  box-shadow:var(--shadow-sm);transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .24s ease
-}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--gold)}
-.cols{display:grid;grid-template-columns:1.78fr 1fr;gap:28px;align-items:start}
+.btn{font:inherit;font-weight:700;background:var(--crimson);color:#fff;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
+.btn.sec{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.link{font:inherit;background:none;border:0;color:var(--crimson);font-weight:700;cursor:pointer;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{font:inherit;font-size:20px;font-weight:700;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--leaf);border-radius:14px;padding:18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.cols{display:grid;grid-template-columns:1.75fr 1fr;gap:28px;align-items:start}
 .cols > section{min-width:0}
-.form{
-  background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 5%,var(--surface)),var(--surface));
-  border:1.5px solid color-mix(in srgb,var(--gold) 32%,var(--line));
-  border-radius:18px;padding:20px;display:grid;gap:11px;box-shadow:var(--shadow-md)
-}
-.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
-.form fieldset{
-  border:1.5px dashed color-mix(in srgb,var(--gold) 75%,var(--line));
-  border-radius:13px;display:grid;gap:8px;padding:13px;
-  background:color-mix(in srgb,var(--bg) 45%,transparent)
-}
-.form legend{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--muted);padding:0 8px}
-.form-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px;border-bottom:1px solid var(--line)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.form label{display:grid;gap:3px;font-weight:600;font-size:15px}
+.form fieldset{border:1.5px dashed var(--gold);border-radius:12px;display:grid;gap:8px;padding:12px}
+.form legend{font-size:14px;color:var(--muted);padding:0 6px}
+.form-head{display:flex;justify-content:space-between;align-items:center}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .toolbar input{flex:1 1 200px}
-.badge{
-  font-family:var(--font-ui);font-size:12.5px;font-weight:700;letter-spacing:.02em;
-  padding:5px 13px;border-radius:999px;
-  background:color-mix(in srgb,var(--leaf) 15%,var(--surface));
-  color:var(--leaf);border:1px solid color-mix(in srgb,var(--leaf) 35%,transparent)
-}
+.badge{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--leaf) 16%,var(--surface));color:var(--leaf)}
 
-/* Plain Family Name at Top of Tree */
-.tree-top-name{
+/* Family Top Banner */
+.fam-banner{
   position:relative;
-  z-index:1;
-  font-family:var(--font-display);
-  font-weight:400;
-  font-size:clamp(28px,4.2vw,42px);
-  line-height:1.2;
-  background:linear-gradient(135deg,var(--crimson),color-mix(in srgb,var(--gold) 65%,var(--crimson)));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-align:center;
-  margin:0 0 20px 0;
-  transform-style:preserve-3d;
-  animation:crestFloat 5.5s ease-in-out infinite
+  background:linear-gradient(135deg,color-mix(in srgb,var(--crimson) 9%,var(--surface)),color-mix(in srgb,var(--gold) 12%,var(--surface)));
+  border:2px solid color-mix(in srgb,var(--gold) 65%,var(--line));
+  border-radius:16px;
+  padding:14px 20px;
+  margin:0 0 16px;
+  position:sticky;
+  top:8px;
+  z-index:3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  box-shadow:0 4px 16px rgba(20,36,58,.05)
 }
-@keyframes crestFloat{
-  0%,100%{transform:translateZ(14px) rotateX(0deg)}
-  50%{transform:translateZ(22px) rotateX(4deg)}
-}
+.fam-banner h1{margin:0;color:var(--crimson);font-size:clamp(26px,4vw,38px);line-height:1.15}
+.fam-sub{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
 
-/* Ornate 3D Tree Container */
+/* Ornate Tree Container + Styled Background Family Crest */
 .tree-stage{
   position:relative;
-  perspective:1250px;
-  perspective-origin:50% 18%;
   background:
-    radial-gradient(circle at 50% 15%, color-mix(in srgb,var(--gold) 15%,transparent) 0%, transparent 65%),
-    radial-gradient(circle at 85% 85%, color-mix(in srgb,var(--leaf) 9%,transparent) 0%, transparent 55%),
+    radial-gradient(circle at center, color-mix(in srgb,var(--gold) 12%,transparent) 0%, transparent 68%),
     var(--surface);
-  border:2px solid color-mix(in srgb,var(--gold) 78%,var(--line));
-  border-radius:22px;
-  padding:24px 22px;
+  border:2px solid color-mix(in srgb,var(--gold) 70%,var(--line));
+  border-radius:18px;
+  padding:20px;
   overflow:hidden;
   overflow:clip;
-  box-shadow:var(--shadow-lg),inset 0 0 0 4px color-mix(in srgb,var(--crimson) 10%,transparent)
+  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--crimson) 10%,transparent)
 }
 .tree-stage::before{
   content:"";
-  position:absolute;inset:9px;
-  border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--leaf));
-  border-radius:15px;
+  position:absolute;inset:8px;
+  border:1px dashed color-mix(in srgb,var(--leaf) 45%,transparent);
+  border-radius:12px;
   pointer-events:none;
   z-index:0
 }
@@ -198,15 +113,34 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
   pointer-events:none;
   z-index:0
 }
-#treeBox{position:relative;z-index:1;overflow-x:auto;padding:12px 6px}
-
-/* Real Top-Down 3D Family Tree Branches */
-.ft-tree{
-  display:inline-flex;
-  justify-content:center;
-  min-width:100%;
-  transform-style:preserve-3d
+.tree-watermark{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  user-select:none;
+  overflow:hidden;
+  z-index:0;
+  padding:24px
 }
+.family-bg-crest{
+  font-family:"Yatra One",Georgia,serif;
+  font-size:clamp(34px,6vw,68px);
+  line-height:1.15;
+  text-align:center;
+  color:color-mix(in srgb,var(--crimson) 20%,var(--surface));
+  background:transparent;
+  border:2px dashed color-mix(in srgb,var(--gold) 50%,var(--line));
+  border-radius:24px;
+  padding:18px 34px;
+  max-width:92%;
+  word-break:break-word
+}
+#treeBox{position:relative;z-index:1;overflow-x:auto;padding:8px 4px}
+
+/* Real Top-Down Family Tree Branches */
+.ft-tree{display:inline-flex;justify-content:center;min-width:100%}
 .ft-tree ul{
   display:flex;
   justify-content:center;
@@ -214,8 +148,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
   list-style:none;
   margin:0;
   padding:22px 0 0 0;
-  position:relative;
-  transform-style:preserve-3d
+  position:relative
 }
 .ft-tree ul.ft-roots{padding-top:0;gap:36px;flex-wrap:wrap}
 
@@ -226,10 +159,8 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
   left:50%;
   width:2.5px;
   height:22px;
-  background:linear-gradient(to bottom,var(--gold),var(--leaf));
-  transform:translateX(-50%) translateZ(4px);
-  transform-origin:top center;
-  animation:stemGrow .55s cubic-bezier(.22,1,.36,1) var(--d,0ms) both
+  background:color-mix(in srgb,var(--leaf) 75%,var(--gold));
+  transform:translateX(-50%)
 }
 .ft-tree ul.ft-roots::before{display:none}
 
@@ -238,8 +169,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
   flex-direction:column;
   align-items:center;
   position:relative;
-  padding:22px 10px 0 10px;
-  transform-style:preserve-3d
+  padding:22px 10px 0 10px
 }
 .ft-tree ul.ft-roots > li{padding-top:0}
 
@@ -250,12 +180,10 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
   top:0;
   width:50%;
   height:22px;
-  border-top:2.5px solid color-mix(in srgb,var(--leaf) 72%,var(--gold));
-  transform:translateZ(3px);
-  animation:limbReveal .5s ease-out var(--d,0ms) both
+  border-top:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))
 }
-.ft-tree li::before{left:0;border-right:1.25px solid color-mix(in srgb,var(--leaf) 72%,var(--gold))}
-.ft-tree li::after{right:0;border-left:1.25px solid color-mix(in srgb,var(--leaf) 72%,var(--gold))}
+.ft-tree li::before{left:0;border-right:1.25px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))}
+.ft-tree li::after{right:0;border-left:1.25px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))}
 
 .ft-tree li:only-child{padding-top:22px}
 .ft-tree li:only-child::before,
@@ -267,71 +195,29 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
   left:50%;
   width:2.5px;
   height:22px;
-  background:linear-gradient(to bottom,var(--gold),var(--leaf));
-  transform:translateX(-50%) translateZ(4px);
-  transform-origin:top center;
-  animation:stemGrow .5s cubic-bezier(.22,1,.36,1) var(--d,0ms) both
+  background:color-mix(in srgb,var(--leaf) 75%,var(--gold));
+  transform:translateX(-50%)
 }
 
 .ft-tree li:first-child::before{border-top:none;border-right:none}
 .ft-tree li:last-child::after{border-top:none;border-left:none}
-.ft-tree li:first-child:not(:only-child)::after{border-left:2.5px solid color-mix(in srgb,var(--leaf) 72%,var(--gold));border-radius:8px 0 0 0}
-.ft-tree li:last-child:not(:only-child)::before{border-right:2.5px solid color-mix(in srgb,var(--leaf) 72%,var(--gold));border-radius:0 8px 0 0}
+.ft-tree li:first-child:not(:only-child)::after{border-left:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold));border-radius:8px 0 0 0}
+.ft-tree li:last-child:not(:only-child)::before{border-right:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold));border-radius:0 8px 0 0}
 
+/* Fix: top-level people never get connector lines above them */
 .ft-tree ul.ft-roots > li::before,
 .ft-tree ul.ft-roots > li::after,
 .ft-tree ul.ft-roots > li > .ft-node::before{display:none}
 
-.ft-node{
-  position:relative;
-  display:inline-flex;
-  flex-direction:column;
-  align-items:center;
-  transform-style:preserve-3d;
-  transform-origin:top center;
-  animation:branchOut3D .65s cubic-bezier(.2,1.15,.32,1) var(--d,0ms) both
-}
-
-@keyframes branchOut3D{
-  0%{
-    opacity:0;
-    transform:translate3d(0, -18px, -70px) rotateX(-28deg) scale(.86)
-  }
-  65%{
-    opacity:1;
-    transform:translate3d(0, 2px, 14px) rotateX(5deg) scale(1.02)
-  }
-  100%{
-    opacity:1;
-    transform:translate3d(0, 0, calc(var(--z, 0) * 8px)) rotateX(0deg) scale(1)
-  }
-}
-
-@keyframes stemGrow{
-  0%{opacity:0;transform:translateX(-50%) scaleY(0)}
-  100%{opacity:1;transform:translateX(-50%) scaleY(1)}
-}
-
-@keyframes limbReveal{
-  0%{opacity:0}
-  100%{opacity:1}
-}
+.ft-node{position:relative;display:inline-flex;flex-direction:column;align-items:center}
 
 .couple{
-  display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap;
-  background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 8%,var(--surface)),color-mix(in srgb,var(--bg) 82%,var(--surface)));
-  border:1px solid color-mix(in srgb,var(--gold) 36%,var(--line));
-  border-radius:16px;
-  padding:7px 11px;
-  white-space:nowrap;
-  transform-style:preserve-3d;
-  box-shadow:var(--shadow-md);
-  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease
-}
-.couple:hover{
-  transform:translate3d(0, -3px, 18px) rotateX(5deg);
-  box-shadow:var(--shadow-lg);
-  border-color:color-mix(in srgb,var(--gold) 75%,var(--line))
+  display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;
+  background:color-mix(in srgb,var(--bg) 86%,var(--surface));
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:6px 10px;
+  white-space:nowrap
 }
 
 /* Braided Marriage Rope */
@@ -342,8 +228,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
   height:18px;
   margin:0 2px;
   position:relative;
-  flex-shrink:0;
-  transform:translateZ(6px)
+  flex-shrink:0
 }
 .rope::before{
   content:"";
@@ -359,7 +244,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
     var(--crimson) 4px,
     var(--crimson) 8px
   );
-  box-shadow:0 1px 2px rgba(0,0,0,.24)
+  box-shadow:0 1px 1px rgba(0,0,0,.22)
 }
 .rope::after{
   content:"";
@@ -369,84 +254,135 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix
   transform:translate(-50%,-50%) rotate(45deg);
   background:var(--crimson);
   border:2px solid var(--gold);
-  border-radius:2px;
-  box-shadow:0 0 6px color-mix(in srgb,var(--gold) 45%,transparent)
+  border-radius:2px
 }
 
-.p-wrap{display:inline-flex;align-items:center;gap:2px;transform-style:preserve-3d}
+.p-wrap{display:inline-flex;align-items:center;gap:2px}
 .p{
-  font-family:var(--font-node);font-size:16.5px;font-weight:600;
+  font:inherit;font-size:15px;font-weight:700;
   background:var(--surface);color:var(--ink);
-  border:1.5px solid var(--leaf);border-radius:12px;
-  padding:5px 11px;display:inline-flex;align-items:center;
-  transform:translateZ(8px);
-  box-shadow:var(--shadow-sm);
-  transition:transform .22s ease,background .22s ease,box-shadow .22s ease,border-color .22s ease
+  border:2px solid var(--leaf);border-radius:11px;
+  padding:4px 10px;display:inline-flex;align-items:center;
+  box-shadow:0 2px 6px rgba(20,36,58,.05)
 }
 .p.m{border-left:5px solid var(--leaf)}
-.p small{font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--muted);margin-left:7px;letter-spacing:.01em}
+.p small{font-weight:400;color:var(--muted);margin-left:5px}
 button.p.f{border-color:var(--crimson);border-left:5px solid var(--crimson);cursor:pointer}
-button.p.f:hover{background:color-mix(in srgb,var(--gold) 18%,var(--surface));box-shadow:var(--shadow-md);transform:translate3d(0,-2px,14px) rotateY(-4deg)}
+button.p.f:hover{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
 button.p.m{cursor:pointer}
-button.p.m:hover{background:color-mix(in srgb,var(--gold) 18%,var(--surface));box-shadow:var(--shadow-md);transform:translate3d(0,-2px,14px) rotateY(4deg)}
-.p.hit{background:color-mix(in srgb,var(--gold) 30%,var(--surface));border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 38%,transparent)}
-.act-icon{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:3px 5px;border-radius:7px;transition:transform .2s ease,background .2s ease,color .2s ease}
-.act-icon:hover{background:color-mix(in srgb,var(--gold) 20%,var(--line));color:var(--ink);transform:scale(1.12)}
-.hint{color:var(--muted);font-size:15px;font-style:italic}
+button.p.m:hover{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
+.p.hit{background:color-mix(in srgb,var(--gold) 32%,var(--surface));border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.act-icon{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:2px 4px;border-radius:6px}
+.act-icon:hover{background:var(--line);color:var(--ink)}
+.hint{color:var(--muted);font-size:15px}
 .sp-list{display:flex;flex-wrap:wrap;gap:6px}
-.sp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:999px;padding:3px 11px;font-size:13.5px;font-family:var(--font-ui)}
-dialog{
-  border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line));
-  border-radius:20px;padding:24px;width:min(92vw,520px);
-  background:linear-gradient(170deg,color-mix(in srgb,var(--gold) 7%,var(--surface)),var(--surface));
-  color:var(--ink);box-shadow:var(--shadow-lg)
-}
-dialog::backdrop{background:rgba(8,15,28,.62);backdrop-filter:blur(3px)}
-dialog h2{font-family:var(--font-heading);font-weight:400;margin:0 0 12px;font-size:27px;color:var(--crimson)}
-dialog li{margin:5px 0}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:12px;display:none;max-width:90vw;z-index:50;font-family:var(--font-ui);font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lg);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.sp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
+dialog{border:0;border-radius:18px;padding:22px;width:min(92vw,520px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,40,.55)}
+dialog h2{font-family:"Yatra One",Georgia,serif;font-weight:400;margin:0 0 10px;font-size:24px}
+dialog li{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;display:none;max-width:90vw;z-index:50}
 @media(max-width:860px){.cols{grid-template-columns:1fr}}
-.av{width:27px;height:27px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:7px;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--gold) 18%,var(--line));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-family:var(--font-ui);font-size:12px;font-weight:700;flex-shrink:0}
-
-@media(prefers-reduced-motion:reduce){
-  .tree-top-name,.ft-node,.ft-tree ul::before,.ft-tree li::before,.ft-tree li::after,.ft-tree li:only-child > .ft-node::before{animation:none!important}
-  .couple,.p,.btn,.card{transition:none!important}
-}
+.av{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;display:inline-grid;place-items:center;background:var(--line);font-size:12px;font-weight:700;flex-shrink:0}
 
 @page{size:landscape;margin:10mm}
 @media print{
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff!important;color:#14243a!important;font-size:12pt;line-height:1.3;margin:0!important;padding:0!important}
   .wrap{max-width:none!important;padding:0!important;margin:0!important}
   header .right,form,.toolbar,.act-icon,.hint,#invBox,button[data-act="back"],#toast,dialog{display:none!important}
   header{padding:0 0 6px 0!important;border-bottom:1.5px solid #d5d9e3}
   .border{height:16px}
-  .tree-top-name{color:#b3123a!important;-webkit-text-fill-color:#b3123a!important;font-size:24pt!important;margin:0 0 12px 0!important;break-inside:avoid}
+  .fam-banner{
+    background:#fff8e8!important;
+    border:2px solid #e0a526!important;
+    box-shadow:none!important;
+    margin:8px 0 10px!important;
+    padding:8px 14px!important;
+    break-inside:avoid
+  }
+  .fam-banner h1{color:#b3123a!important;font-size:22pt!important}
   .cols{display:block!important}
   .tree-stage{
     background:#fff!important;
     border:2px solid #e0a526!important;
     box-shadow:none!important;
     padding:14px!important;
-    overflow:visible!important;
-    perspective:none!important
+    overflow:visible!important
   }
   #treeBox{overflow:visible!important;padding:0!important}
-  .ft-tree{min-width:0!important;width:100%!important;transform:scale(0.88)!important;transform-origin:top center}
-  .couple{background:#f9fafc!important;border:1px solid #cbd2df!important;padding:3px 7px!important;break-inside:avoid;box-shadow:none!important}
+  .ft-tree{min-width:0!important;width:100%!important;transform:scale(0.88);transform-origin:top center}
+  .family-bg-crest{
+    color:#f1d9a8!important;
+    border-color:#e0a526!important;
+    font-size:36pt!important;
+    padding:12px 24px!important
+  }
+  .couple{background:#f9fafc!important;border:1px solid #cbd2df!important;padding:3px 7px!important;break-inside:avoid}
   .p{background:#fff!important;color:#14243a!important;box-shadow:none!important;padding:2px 8px!important;font-size:11pt!important}
   .p.m{border-color:#2f6b4f!important;border-left:4px solid #2f6b4f!important}
   button.p.f{border-color:#b3123a!important;border-left:4px solid #b3123a!important}
   .rope::before{background:repeating-linear-gradient(-45deg,#e0a526 0px,#e0a526 4px,#b3123a 4px,#b3123a 8px)!important}
   .rope::after{background:#b3123a!important;border-color:#e0a526!important}
 }
+
+/* ===== Heritage polish ===== */
+:root{--bg:#f5f2eb;--surface:#fcfbf8;--ink:#132238;--muted:#58657c;--crimson:#a80f35;--leaf:#275e45;--gold:#d6991c;--line:#ded8ca;--sh1:0 2px 8px rgba(19,34,56,.07);--sh2:0 12px 28px rgba(19,34,56,.10),0 4px 10px rgba(214,153,28,.08);--sh3:0 22px 44px rgba(19,34,56,.14),0 0 0 1px rgba(214,153,28,.25)}
+body{font-family:"Mukta","Plus Jakarta Sans",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 60%),var(--bg);-webkit-font-smoothing:antialiased}
+h1,dialog h2{font-family:"Rozha One","Tiro Devanagari Hindi",Georgia,serif;font-weight:400}
+.logo{background:linear-gradient(135deg,var(--crimson),color-mix(in srgb,var(--gold) 70%,var(--crimson)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.p,.card{font-family:"Karma","Tiro Devanagari Hindi",Georgia,serif}
+.btn{background:linear-gradient(135deg,var(--crimson),color-mix(in srgb,var(--crimson) 78%,#2b0510));border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);box-shadow:var(--sh1);transition:transform .18s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.card,.form,dialog,.msg{box-shadow:var(--sh2)}
+.card{background:linear-gradient(155deg,color-mix(in srgb,var(--gold) 8%,var(--surface)),var(--surface));transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.form{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 5%,var(--surface)),var(--surface));border-color:color-mix(in srgb,var(--gold) 32%,var(--line))}
+.couple{box-shadow:var(--sh2);background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 8%,var(--surface)),color-mix(in srgb,var(--bg) 82%,var(--surface)))}
+.tree-stage{box-shadow:var(--sh3),inset 0 0 0 4px color-mix(in srgb,var(--crimson) 10%,transparent)}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+header{border-bottom:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));margin-bottom:12px}
+.famtools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.link.danger{color:#b3261e}
+.zoom{display:flex;gap:6px}
+.toolbar .btn.sec{padding:8px 14px}
+.found{font-size:14px;color:var(--muted)}
+.note{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.chk{display:flex!important;gap:8px;align-items:center;font-weight:400!important}
+.chk[hidden]{display:none!important}
+.tg{align-self:center;margin-top:4px;min-width:26px;height:22px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--leaf) 70%,var(--gold));background:var(--surface);color:var(--leaf);font:700 12px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;padding:0 7px}
+.tg:not(.open){background:var(--gold);color:#14243a;border-color:var(--gold)}
+.fab{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;border-radius:999px;border:0;background:var(--crimson);color:#fff;font:700 15px/1 "Plus Jakarta Sans",system-ui,sans-serif;padding:14px 20px;box-shadow:var(--sh3);cursor:pointer}
+@media(max-width:860px){.fab{display:block}}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+.anim .ft-node{animation:pop .45s cubic-bezier(.22,1,.36,1) var(--i,0ms) both}
+@media(prefers-reduced-motion:reduce){.anim .ft-node{animation:none}.btn,.card{transition:none}}
+#who{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#who .link svg{display:block}
+.famtools span{display:flex;gap:14px}
+.fam-banner{padding:10px 16px}
+.fam-banner h1{font-size:clamp(22px,3vw,30px)}
+.fam-sub{font-size:11px}
+@media(hover:hover){
+  .p-wrap{position:relative}
+  .p-wrap .act-icon{position:absolute;top:-13px;width:24px;height:24px;padding:0;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;opacity:0;transition:opacity .15s;z-index:2}
+  .p-wrap .act-icon[data-act=edit]{right:26px}
+  .p-wrap .act-icon[data-act=del]{right:0}
+  .p-wrap:hover .act-icon,.p-wrap:focus-within .act-icon{opacity:1}
+}
+.cols{grid-template-columns:1fr}
+#pdlg{padding:0;background:transparent;box-shadow:none;max-height:92vh;overflow:auto;width:min(94vw,520px)}
+#pdlg .form{margin:0}
+#pdlg .form-head{gap:10px}
+#pdlg .form-head > div,#pdlg .form-head button{white-space:nowrap}
+@media print{.zoom,.toolbar,.tg,.fab,.note,.famtools{display:none!important}#treeBox{zoom:1!important}}
 </style>
 </head>
 <body>
 <div class="border" aria-hidden="true"></div>
 <div class="wrap">
 <header>
-  <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#a80f35"/><path d="M24 41V26M24 31L15 23M24 28L33 20M24 26V15" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="15" cy="21" r="4.5" fill="#e0a526"/><circle cx="33" cy="18" r="4.5" fill="#e0a526"/><circle cx="24" cy="12" r="5" fill="#e0a526"/><circle cx="24" cy="41" r="2.5" fill="#fff"/></svg><span class="logo" id="logo"></span></div>
+  <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#b3123a"/><path d="M24 41V26M24 31L15 23M24 28L33 20M24 26V15" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="15" cy="21" r="4.5" fill="#e0a526"/><circle cx="33" cy="18" r="4.5" fill="#e0a526"/><circle cx="24" cy="12" r="5" fill="#e0a526"/><circle cx="24" cy="41" r="2.5" fill="#fff"/></svg><span class="logo" id="logo"></span></div>
   <div class="right"><span id="who"></span>
     <div class="lang" role="group" aria-label="Language"><button id="bEn" aria-pressed="true">English</button><button id="bNe" aria-pressed="false">नेपाली</button></div></div>
 </header>
@@ -468,13 +404,13 @@ let getFirestore, collection, doc, where, query, arrayUnion, arrayRemove, onSnap
 
 const KEY = "hamro-pusta-data-v1";
 const OLD_KEYS = ["hamro-vanksawali-data-v2", "hamro-vanksawali-data"];
-let store = {};
+let store = null;
 try {
-  store = JSON.parse(localStorage.getItem(KEY) || "null")
-    || JSON.parse(localStorage.getItem(OLD_KEYS[0]) || "null")
-    || JSON.parse(localStorage.getItem(OLD_KEYS[1]) || "{}")
-    || {};
-} catch (e) { store = {}; }
+  store = JSON.parse(localStorage.getItem(KEY) || "null");
+  for (const k of OLD_KEYS) { if (store) break; store = JSON.parse(localStorage.getItem(k) || "null"); }
+} catch (e) { store = null; }
+store = store || {};
+const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem("hp-" + k); localStorage.setItem("hp-" + k, v); } catch (e) {} return null; };
 const subs = [];
 let seq = Date.now();
 
@@ -513,7 +449,7 @@ if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
     return { docs: ks.map(k => ({ id: k.slice(pre.length), data: () => JSON.parse(JSON.stringify(store[k])) })) };
   };
   const notify = () => subs.forEach(s => s.cb(snap(s.q)));
-  window.__hpNotify = notify;
+  window.__hvNotify = notify;
   onSnapshot = (q, cb) => {
     const s = { q, cb };
     subs.push(s);
@@ -537,16 +473,21 @@ if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
 
 const isCloud = Boolean(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey);
 
+function backupBlob() { return new Blob([JSON.stringify(isCloud ? buildCloudSnapshot() : store, null, 2)], { type: "application/json" }); }
 function exportData() {
-  const payload = isCloud ? buildCloudSnapshot() : store;
-  const b = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(b);
+  a.href = URL.createObjectURL(backupBlob());
   a.download = "hamro-pusta-backup.json";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  pref("backup", String(Date.now()));
+}
+async function shareBackup() {
+  try {
+    const file = new File([backupBlob()], "hamro-pusta-backup.json", { type: "application/json" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: t("logo") }); pref("backup", String(Date.now())); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  exportData();
 }
 
 function buildCloudSnapshot() {
@@ -560,7 +501,7 @@ function buildCloudSnapshot() {
 
 const L = {
   en: {
-    logo: "Hamro Pusta", exportB: "Save backup", importB: "Open backup", imported: "Backup opened.", badFile: "This file could not be opened.",
+    logo: "Hamro Pusta", fit: "Fit", expandAll: "Expand all", collapse: "Collapse branch", expand: "Expand branch", gens: "generations", rename: "Rename", delFam: "Delete family", renamePrompt: "New family name:", delFamConf: "Delete this whole family and everyone in it? This cannot be undone.", sample: "Try a sample family", sampleName: "Sample: Thapa Magar Parivar", share: "Share", backupDue: "It has been a while since your last backup.", backupNever: "You have not saved a backup yet. Save one so your tree is never lost.", backupNow: "Save backup now", cycle: "A person cannot be their own ancestor.", rmPhoto: "Remove photo", results: "found", addFab: "Add person", theme: "Light or dark mode", exportB: "Save backup", importB: "Open backup", imported: "Backup opened.", badFile: "This file could not be opened.",
     local: "Offline mode: saved on this device. Use \u201cSave backup\u201d to share with relatives or switch devices.",
     cloudNote: "Cloud sync active: changes update live for invited relatives.",
     load: "Loading\u2026", welcome: "Keep your family tree safe and share it with your relatives.",
@@ -568,6 +509,7 @@ const L = {
     inApp: "If sign-in fails, open this link in Chrome or Safari, not inside WhatsApp or Facebook.",
     families: "Your families", famPh: "e.g. Thapa Magar Parivar", addFam: "Add family",
     empty: "No families yet. Add your first family name above.", invites: "Invitations", join: "Join", back: "All families",
+    famTreeTag: "Family Lineage",
     add: "Add a person", edit: "Edit person", update: "Save changes", cancel: "Cancel",
     name: "Name", gender: "Gender", m: "Male", f: "Female", father: "Father", mother: "Mother",
     spouse: "Add husband or wife", spouses: "Spouses", none: "None", born: "Born (BS year)", photo: "Photo (optional)",
@@ -582,14 +524,15 @@ const L = {
     searchPh: "Search name or birth year\u2026", print: "Print / PDF", membersCount: "members", saved: "Saved."
   },
   ne: {
-    logo: "हाम्रो पुस्ता", exportB: "ब्याकअप सेभ", importB: "ब्याकअप खोल्नुहोस्", imported: "ब्याकअप खुल्यो।", badFile: "यो फाइल खोल्न सकिएन।",
+    logo: "हाम्रो पुस्ता", fit: "फिट", expandAll: "सबै खोल्नुहोस्", collapse: "हाँगा बन्द गर्नुहोस्", expand: "हाँगा खोल्नुहोस्", gens: "पुस्ता", rename: "नाम फेर्नुहोस्", delFam: "परिवार मेटाउनुहोस्", renamePrompt: "परिवारको नयाँ नाम:", delFamConf: "यो पूरै परिवार र यसका सबै सदस्य मेटाउने? यो फिर्ता हुँदैन।", sample: "नमुना परिवार हेर्नुहोस्", sampleName: "नमुना: थापा मगर परिवार", share: "सेयर", backupDue: "अन्तिम ब्याकअप लिएको धेरै समय भयो।", backupNever: "तपाईंले अहिलेसम्म ब्याकअप सेभ गर्नुभएको छैन। पुस्ता नगुमोस् भनेर एउटा सेभ गर्नुहोस्।", backupNow: "अहिले ब्याकअप सेभ गर्नुहोस्", cycle: "कोही आफ्नै पुर्खा हुन सक्दैन।", rmPhoto: "फोटो हटाउनुहोस्", results: "भेटियो", addFab: "सदस्य थप्नुहोस्", theme: "उज्यालो वा अँध्यारो मोड", exportB: "ब्याकअप सेभ", importB: "ब्याकअप खोल्नुहोस्", imported: "ब्याकअप खुल्यो।", badFile: "यो फाइल खोल्न सकिएन।",
     local: "अफलाइन मोड: यही डिभाइसमा सेभ हुन्छ। आफन्तलाई पठाउन \u201cब्याकअप सेभ\u201d प्रयोग गर्नुहोस्।",
     cloudNote: "क्लाउड सिङ्क सक्रिय छ: निमन्त्रित आफन्तहरूले तुरुन्तै देख्न सक्छन्।",
-    load: "लोड हुँदैछ\u2026", welcome: "आफ्नो पुस्ता सुरक्षित राख्नुहोस् र आफन्तसँग बाँड्नुहोस्।",
+    load: "लोड हुँदैछ\u2026", welcome: "आफ्नो वंशावली सुरक्षित राख्नुहोस् र आफन्तसँग बाँड्नुहोस्।",
     signIn: "Google बाट साइन इन गर्नुहोस्", signOut: "साइन आउट",
     inApp: "साइन इन नभए यो लिङ्क WhatsApp वा Facebook भित्र होइन, Chrome वा Safari मा खोल्नुहोस्।",
     families: "तपाईंका परिवार", famPh: "जस्तै: थापा मगर परिवार", addFam: "परिवार थप्नुहोस्",
     empty: "अहिलेसम्म परिवार छैन। माथि पहिलो परिवारको नाम थप्नुहोस्।", invites: "निमन्त्रणा", join: "सामेल हुनुहोस्", back: "सबै परिवार",
+    famTreeTag: "वंशावली",
     add: "सदस्य थप्नुहोस्", edit: "सदस्य सच्याउनुहोस्", update: "परिवर्तन सेभ गर्नुहोस्", cancel: "रद्द गर्नुहोस्",
     name: "नाम", gender: "लिङ्ग", m: "पुरुष", f: "महिला", father: "बुबा", mother: "आमा",
     spouse: "श्रीमान् वा श्रीमती थप्नुहोस्", spouses: "जीवनसाथी", none: "कोही छैन", born: "जन्म (वि.सं. साल)", photo: "फोटो (ऐच्छिक)",
@@ -610,7 +553,7 @@ const auth = getAuth(appFb);
 const db = getFirestore(appFb);
 
 let lang = "en", user = null, known = false, fams = [], invs = [], cur = null, mem = [], unsubP = null, unsubF = [];
-let editingId = null, editSpouses = [], searchTerm = "";
+let editingId = null, editSpouses = [], searchTerm = "", collapsed = {}, zoomLv = 1, autoFitDone = false;
 
 const $ = s => document.querySelector(s), app = $("#app");
 const t = k => L[lang][k] || k;
@@ -618,6 +561,8 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 const getSpouses = p => Array.isArray(p.spouses) ? p.spouses : (p.spouse ? [p.spouse] : []);
 
 function toast(m) {
+  const pm = $("#pdlg");
+  if (pm && pm.open && $("#pmsg")) { $("#pmsg").textContent = m; clearTimeout(toast.p); toast.p = setTimeout(() => { const x = $("#pmsg"); if (x) x.textContent = ""; }, 4000); return; }
   const e = $("#toast"); e.textContent = m; e.style.display = "block";
   clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = "none", 4000);
 }
@@ -628,10 +573,11 @@ const personDoc = id => doc(db, "families", cur.id, "people", id);
 
 function chrome() {
   $("#logo").textContent = t("logo");
+  document.title = (cur ? cur.name + " \u2014 " : "") + t("logo");
   $("#dlgClose").textContent = t("close");
   $("#bEn").setAttribute("aria-pressed", lang === "en");
   $("#bNe").setAttribute("aria-pressed", lang === "ne");
-  let rightHtml = '<button class="link" data-act="export">' + t("exportB") + '</button> <button class="link" data-act="import">' + t("importB") + "</button>";
+  let rightHtml = '<button class="link" data-act="share">' + t("share") + '</button> <button class="link" data-act="export">' + t("exportB") + '</button> <button class="link" data-act="import">' + t("importB") + '</button> <button class="link" data-act="theme" aria-label="' + esc(t("theme")) + '"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>';
   if (isCloud && user) rightHtml += ' <button class="link" data-act="logout">' + t("signOut") + "</button>";
   $("#who").innerHTML = rightHtml;
 }
@@ -648,35 +594,38 @@ function render() {
     if (isCloud && invs.length) {
       h += "<h1>" + t("invites") + '</h1><div class="grid">' + invs.map(f => '<div class="card"><span>' + esc(f.name) + '</span><button class="btn" data-act="join" data-id="' + esc(f.id) + '">' + t("join") + "</button></div>").join("") + "</div>";
     }
-    h += "<h1>" + t("families") + '</h1><div class="row"><input id="fname" placeholder="' + esc(t("famPh")) + '" maxlength="60"><button class="btn" data-act="addFam">' + t("addFam") + '</button></div><p class="hint">' + (isCloud ? t("cloudNote") : t("local")) + '</p><div class="grid">';
-    h += fams.map(f => '<button class="card" data-act="open" data-id="' + esc(f.id) + '"><span>' + esc(f.name) + "</span><span>\u2192</span></button>").join("") || '<p class="msg">' + t("empty") + "</p>";
+    h += "<h1>" + t("families") + '</h1><div class="row"><input id="fname" placeholder="' + esc(t("famPh")) + '" maxlength="60"><button class="btn" data-act="addFam">' + t("addFam") + '</button></div><p class="hint">' + (isCloud ? t("cloudNote") : t("local")) + '</p>' + backupBanner() + '<div class="grid">';
+    h += fams.map(f => '<button class="card" data-act="open" data-id="' + esc(f.id) + '"><span>' + esc(f.name) + "</span><span>\u2192</span></button>").join("") || '<div class="msg">' + t("empty") + '<br><button class="btn" data-act="sample" style="margin-top:12px">' + t("sample") + "</button></div>";
     app.innerHTML = h + "</div>";
     return;
   }
 
   app.innerHTML =
-    '<button class="link" data-act="back">\u2190 ' + t("back") + "</button>" +
+    '<div class="famtools"><button class="link" data-act="back">\u2190 ' + t("back") + "</button>" + (cur.owner === user.uid ? '<span><button class="link" data-act="rename">' + t("rename") + '</button> <button class="link danger" data-act="delFam">' + t("delFam") + "</button></span>" : "") + "</div>" +
     '<div class="cols"><section>' +
-      '<div class="toolbar"><input id="searchBox" type="search" value="' + esc(searchTerm) + '" placeholder="' + esc(t("searchPh")) + '"><span class="badge" id="memCount">0 ' + t("membersCount") + '</span><button type="button" class="btn sec" data-act="print">' + t("print") + "</button></div>" +
+      '<div class="toolbar"><button type="button" class="btn" data-act="addP">+ ' + t("add") + '</button><input id="searchBox" type="search" value="' + esc(searchTerm) + '" placeholder="' + esc(t("searchPh")) + '"><span class="found" id="found" aria-live="polite"></span><div class="zoom" role="group"><button type="button" class="btn sec" data-act="zout" aria-label="Zoom out">\u2212</button><button type="button" class="btn sec" data-act="zfit">' + t("fit") + '</button><button type="button" class="btn sec" data-act="zin" aria-label="Zoom in">+</button></div><button type="button" class="btn sec" data-act="expandAll">' + t("expandAll") + '</button><button type="button" class="btn sec" data-act="print">' + t("print") + "</button></div>" +
       '<div class="tree-stage">' +
-        '<div class="tree-top-name">' + esc(cur.name) + "</div>" +
+        '<div class="fam-banner">' +
+          '<div><div class="fam-sub">' + t("famTreeTag") + '</div><h1>' + esc(cur.name) + "</h1></div>" +
+          '<span class="badge" id="memCount">0 ' + t("membersCount") + "</span>" +
+        "</div>" +
         '<div id="treeBox"></div>' +
       "</div>" +
       '<p class="hint">' + t("hint") + '</p><div id="invBox"></div>' +
     "</section>" +
-    '<form id="pf" class="form">' +
-      '<div class="form-head"><strong id="formTitle">' + t("add") + '</strong><button type="button" class="link" id="cancelEdit" hidden>' + t("cancel") + "</button></div>" +
+    '<dialog id="pdlg"><form id="pf" class="form">' +
+      '<div class="form-head"><strong id="formTitle">' + t("add") + '</strong><button type="button" class="link" id="cancelEdit" hidden>' + t("cancel") + '</button><button type="button" class="link" data-act="closeP" aria-label="Close">\u2715</button></div><p class="hint" id="pmsg" aria-live="polite" style="margin:0"></p>' +
       "<label>" + t("name") + '<input id="pn" required maxlength="60"></label>' +
       "<label>" + t("gender") + '<select id="pg"><option value="m">' + t("m") + '</option><option value="f">' + t("f") + "</option></select></label>" +
-      "<label>" + t("born") + '<input id="pb" inputmode="numeric" maxlength="4"></label>" +
-      "<label>" + t("photo") + '<input id="pp" type="file" accept="image/*"></label>" +
+      "<label>" + t("born") + '<input id="pb" inputmode="numeric" maxlength="4"></label>' +
+      "<label>" + t("photo") + '<input id="pp" type="file" accept="image/*"></label>' + '<label class="chk" id="rmPhotoRow" hidden><input type="checkbox" id="rmPhoto"> ' + t("rmPhoto") + "</label>" +
       "<label>" + t("father") + '<select id="pfa"></select></label>' +
       "<label>" + t("mother") + '<select id="pmo"></select></label>' +
       '<div id="spChips" class="sp-list"></div>' +
       "<label>" + t("spouse") + '<select id="psp"></select></label>' +
       '<fieldset id="bf"><legend>' + t("bf") + '</legend><input id="bf1" placeholder="' + esc(t("bfF")) + '" maxlength="60"><input id="bf2" placeholder="' + esc(t("bfM")) + '" maxlength="60"><input id="bf3" placeholder="' + esc(t("bfS")) + '" maxlength="200"></fieldset>' +
       '<button class="btn" id="submitBtn" type="submit">' + t("save") + "</button>" +
-    "</form></div>";
+    "</form></dialog></div>" + '<button type="button" class="fab" data-act="fab">+ ' + t("addFab") + "</button>";
 
   draw();
   setWatermark();
@@ -684,19 +633,106 @@ function render() {
   if (editingId) populateEditForm(editingId);
 }
 
+/* Family name repeated across the whole tree background, so it stays visible however big the tree grows */
 function setWatermark() {
   const st = $(".tree-stage");
   if (!st || !cur) return;
   const name = cur.name || "", fs = 30, w = Math.max(280, Math.round(name.length * fs * 0.65) + 80), h = 110;
-  const col = (getComputedStyle(document.documentElement).getPropertyValue("--crimson") || "#a80f35").trim();
+  const col = (getComputedStyle(document.documentElement).getPropertyValue("--crimson") || "#b3123a").trim();
   const x = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + (h * 2) + '"><g font-family="Karma, Tiro Devanagari Hindi, Georgia, serif" font-size="' + fs + '" font-weight="700" fill="' + col + '" fill-opacity="0.11" text-anchor="middle">' +
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + (h * 2) + '"><g font-family="Georgia, Noto Serif Devanagari, Mukta, serif" font-size="' + fs + '" font-weight="700" fill="' + col + '" fill-opacity="0.12" text-anchor="middle">' +
     '<text x="' + (w / 2) + '" y="' + (h / 2 + 10) + '">' + x(name) + "</text>" +
     '<text x="0" y="' + (h * 1.5 + 10) + '">' + x(name) + "</text>" +
     '<text x="' + w + '" y="' + (h * 1.5 + 10) + '">' + x(name) + "</text></g></svg>";
   st.style.setProperty("--wm", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
 }
 if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (cur) setWatermark(); });
+
+function backupBanner() {
+  if (isCloud || !Object.keys(store).some(k => k.includes("/people/"))) return "";
+  const last = +pref("backup") || 0;
+  if (last && Date.now() - last < 14 * 864e5) return "";
+  return '<div class="note"><span>' + (last ? t("backupDue") : t("backupNever")) + '</span> <button class="btn sec" data-act="export">' + t("backupNow") + "</button></div>";
+}
+
+function closeP() { const d = $("#pdlg"); if (d && d.open) d.close(); }
+function openP() { resetForm(); const d = $("#pdlg"); if (d && !d.open) d.showModal(); setTimeout(() => { const n = $("#pn"); if (n) n.focus(); }, 60); }
+
+function fitIfWide() {
+  const box = $("#treeBox"); if (!box) return;
+  box.style.zoom = 1;
+  const tr = box.querySelector(".ft-tree");
+  zoomLv = tr && tr.scrollWidth > box.clientWidth + 4 ? Math.max(0.5, +((box.clientWidth - 12) / tr.scrollWidth).toFixed(2)) : 1;
+  box.style.zoom = zoomLv;
+}
+
+function fitZoom() {
+  const box = $("#treeBox"); if (!box) return;
+  box.style.zoom = 1;
+  const tr = box.querySelector(".ft-tree"); if (!tr) return;
+  zoomLv = Math.max(0.2, Math.min(1, +((box.clientWidth - 12) / tr.scrollWidth).toFixed(2)));
+  box.style.zoom = zoomLv;
+}
+
+async function renameFamily() {
+  const n = (prompt(t("renamePrompt"), cur.name) || "").trim();
+  if (!n || n === cur.name) return;
+  try { await updateDoc(doc(db, "families", cur.id), { name: n }); cur.name = n; render(); } catch (e) { fail(e); }
+}
+
+async function deleteFamily() {
+  if (!confirm(t("delFamConf"))) return;
+  try {
+    const id = cur.id;
+    if (unsubP) unsubP(); unsubP = null;
+    if (!isCloud) {
+      Object.keys(store).filter(k => k === "families/" + id || k.startsWith("families/" + id + "/")).forEach(k => delete store[k]);
+      saveLocal(); window.__hvNotify();
+    } else {
+      for (const m of mem) await deleteDoc(doc(db, "families", id, "people", m.id));
+      await deleteDoc(doc(db, "families", id));
+    }
+    cur = null; mem = []; render();
+  } catch (e) { fail(e); }
+}
+
+async function makeSample() {
+  const P = [
+    ["Dhan Thapa", "m", "2020"], ["Maya Thapa", "f", "2025", -1, -1, { f: "Kul Pun", m: "Devi Pun", s: "Santosh, Rekha" }],
+    ["Gita Thapa", "f", "2048", 0, 1], ["Ram Bahadur Thapa", "m", "2050", 0, 1], ["Hari Thapa", "m", "2053", 0, 1],
+    ["Bishnu Gurung", "m", "2046", -1, -1, { f: "Hari Gurung", m: "Laxmi Gurung", s: "Ramesh, Sunita" }],
+    ["Sita Magar", "f", "2055", -1, -1, { f: "Man Bahadur Magar", m: "Radha Magar", s: "Dilip, Kamala" }],
+    ["Laxmi Rana", "f", "2058", -1, -1, { f: "Prem Rana", m: "Sarita Rana", s: "Ramesh" }],
+    ["Sanjay Gurung", "m", "2072", 5, 2], ["Anita Thapa", "f", "2078", 3, 6], ["Suresh Thapa", "m", "2080", 3, 6],
+    ["Binod Thapa", "m", "2083", 3, 6], ["Nisha Thapa", "f", "2081", 4, 7]
+  ];
+  const pairs = [[0, 1], [2, 5], [3, 6], [4, 7]];
+  try {
+    const fam = { name: t("sampleName"), owner: user.uid, members: [user.uid], invited: [] };
+    const fid = (await addDoc(collection(db, "families"), fam)).id;
+    const col = collection(db, "families", fid, "people"), ids = [];
+    for (const r of P) {
+      const res = await addDoc(col, { name: r[0], gender: r[1], born: r[2], father: "", mother: "", spouse: "", spouses: [], by: user.uid, photo: "", bf: r[5] || { f: "", m: "", s: "" } });
+      ids.push(res.id);
+    }
+    const pd = i => doc(db, "families", fid, "people", ids[i]);
+    for (let i = 0; i < P.length; i++) if (P[i][3] >= 0) await updateDoc(pd(i), { father: ids[P[i][3]], mother: ids[P[i][4]] });
+    for (const [a, b] of pairs) { await updateDoc(pd(a), { spouses: [ids[b]], spouse: ids[b] }); await updateDoc(pd(b), { spouses: [ids[a]], spouse: ids[a] }); }
+    openFam(fid, { id: fid, ...fam });
+  } catch (e) { fail(e); }
+}
+
+function formState() {
+  const o = {};
+  ["pn", "pg", "pb", "pfa", "pmo", "bf1", "bf2", "bf3"].forEach(i => { const e = $("#" + i); if (e) o[i] = e.value; });
+  return o;
+}
+function setLang(l) {
+  const fs = $("#pf") && !editingId ? formState() : null;
+  lang = l; document.documentElement.lang = l; pref("lang", l);
+  render();
+  if (fs) Object.keys(fs).forEach(i => { const e = $("#" + i); if (e) e.value = fs[i]; });
+}
 
 function drawInvite() {
   const b = $("#invBox");
@@ -733,6 +769,7 @@ function populateEditForm(id) {
   $("#formTitle").textContent = t("edit");
   $("#submitBtn").textContent = t("update");
   $("#cancelEdit").hidden = false;
+  $("#rmPhotoRow").hidden = !p.photo;
   $("#pn").value = p.name || "";
   $("#pg").value = p.gender || "m";
   $("#pb").value = p.born || "";
@@ -746,6 +783,7 @@ function populateEditForm(id) {
   $("#bf1").value = (p.bf && p.bf.f) || "";
   $("#bf2").value = (p.bf && p.bf.m) || "";
   $("#bf3").value = (p.bf && p.bf.s) || "";
+  const dl = $("#pdlg"); if (dl && !dl.open) dl.showModal();
 }
 
 function resetForm() {
@@ -756,6 +794,7 @@ function resetForm() {
   $("#formTitle").textContent = t("add");
   $("#submitBtn").textContent = t("save");
   $("#cancelEdit").hidden = true;
+  $("#rmPhotoRow").hidden = true;
   renderSpouseChips();
   opts("#pfa", "m");
   opts("#pmo", "f");
@@ -805,22 +844,47 @@ function draw() {
     return '<span class="p-wrap">' + c + actions + "</span>";
   };
 
-  let order = 0;
-  const node = (p, depth = 0) => {
+  let maxDepth = 0, order = 0;
+  const hide = kids => {
+    let n = 0; const st = [...kids];
+    while (st.length) {
+      const x = st.pop(); if (seen[x.id]) continue;
+      seen[x.id] = 2; n++;
+      const ids = [x.id];
+      getSpouses(x).forEach(id => { const sp = by[id]; if (sp && !seen[sp.id]) { seen[sp.id] = 2; n++; ids.push(sp.id); } });
+      ids.forEach(i => (byParent[i] || []).forEach(c => { if (!seen[c.id]) st.push(c); }));
+    }
+    return n;
+  };
+  const node = (p, depth) => {
     if (seen[p.id]) return "";
     seen[p.id] = 1;
-    const delay = (order++) * 75;
+    if (depth > maxDepth) maxDepth = depth;
+    const delay = Math.min(order++ * 25, 700);
     const sps = getSpouses(p).map(id => by[id]).filter(s => s && !seen[s.id]);
     sps.forEach(s => seen[s.id] = 1);
     const parentIds = [p.id, ...sps.map(s => s.id)];
     const kids = [...new Set(parentIds.flatMap(i => byParent[i] || []))].filter(c => !seen[c.id]);
-    return '<li style="--d:' + delay + 'ms;--z:' + depth + '"><div class="ft-node" style="--d:' + delay + 'ms;--z:' + depth + '"><div class="couple">' + card(p) + sps.map(s => '<span class="rope" aria-hidden="true"></span>' + card(s)).join("") + "</div></div>" +
-      (kids.length ? '<ul style="--d:' + (delay + 45) + 'ms">' + kids.map(k => node(k, depth + 1)).join("") + "</ul>" : "") + "</li>";
+    let extra = "", sub = "";
+    if (kids.length) {
+      if (collapsed[p.id] && !q) {
+        extra = '<button type="button" class="tg" data-act="tg" data-id="' + esc(p.id) + '" aria-expanded="false" title="' + esc(t("expand")) + '">+' + hide(kids) + "</button>";
+      } else {
+        extra = '<button type="button" class="tg open" data-act="tg" data-id="' + esc(p.id) + '" aria-expanded="true" title="' + esc(t("collapse")) + '">\u2212</button>';
+        sub = "<ul>" + kids.map(k => node(k, depth + 1)).join("") + "</ul>";
+      }
+    }
+    return '<li><div class="ft-node" style="--i:' + delay + 'ms"><div class="couple">' + card(p) + sps.map(s => '<span class="rope" aria-hidden="true"></span>' + card(s)).join("") + "</div>" + extra + "</div>" + sub + "</li>";
   };
 
   const roots = mem.filter(isRoot);
   const html = roots.map(r => node(r, 0)).join("") + mem.filter(m => !seen[m.id]).map(m => node(m, 0)).join("");
   box.innerHTML = html ? '<div class="ft-tree"><ul class="ft-roots">' + html + "</ul></div>" : '<p class="hint">' + t("emptyTree") + "</p>";
+  box.classList.toggle("anim", mem.length <= 120);
+  box.style.zoom = zoomLv;
+  if (countEl) countEl.textContent = mem.length + " " + t("membersCount") + (mem.length ? " \u00b7 " + (maxDepth + 1) + " " + t("gens") : "");
+  const fEl = $("#found");
+  if (fEl) fEl.textContent = q ? box.querySelectorAll(".p.hit").length + " " + t("results") : "";
 }
 
 function her(id) {
@@ -859,11 +923,12 @@ function listen() {
 function openFam(id, fallback) {
   cur = fams.find(f => f.id === id) || fallback;
   if (!cur) return;
-  mem = []; editingId = null; editSpouses = []; searchTerm = "";
+  mem = []; editingId = null; editSpouses = []; searchTerm = ""; collapsed = {}; zoomLv = 1; autoFitDone = false;
   render();
   unsubP = onSnapshot(peopleCol(), s => {
     mem = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (+a.born || 9999) - (+b.born || 9999));
     draw();
+    if (!autoFitDone && mem.length) { autoFitDone = true; fitIfWide(); }
   }, fail);
 }
 
@@ -907,7 +972,7 @@ document.addEventListener("click", e => {
     renderSpouseChips();
     return;
   }
-  if (e.target.id === "cancelEdit") { resetForm(); return; }
+  if (e.target.id === "cancelEdit") { resetForm(); closeP(); return; }
 
   const b = e.target.closest("[data-act]");
   if (!b) return;
@@ -934,6 +999,24 @@ document.addEventListener("click", e => {
     updateDoc(doc(db, "families", cur.id), { invited: arrayUnion(m) }).catch(fail);
   }
   else if (a === "uninvite") updateDoc(doc(db, "families", cur.id), { invited: arrayRemove(id) }).catch(fail);
+  else if (a === "tg") { collapsed[id] = !collapsed[id]; draw(); }
+  else if (a === "expandAll") { collapsed = {}; draw(); }
+  else if (a === "zin") { zoomLv = Math.min(1.6, +(zoomLv + 0.15).toFixed(2)); draw(); }
+  else if (a === "zout") { zoomLv = Math.max(0.2, +(zoomLv - 0.15).toFixed(2)); draw(); }
+  else if (a === "zfit") fitZoom();
+  else if (a === "share") shareBackup();
+  else if (a === "sample") makeSample();
+  else if (a === "rename") renameFamily();
+  else if (a === "delFam") deleteFamily();
+  else if (a === "fab" || a === "addP") openP();
+  else if (a === "closeP") { resetForm(); closeP(); }
+  else if (a === "theme") {
+    const cs = document.documentElement.dataset.theme;
+    const dark = cs ? cs === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const nx = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = nx; pref("theme", nx);
+    if (cur) setWatermark();
+  }
   else if (a === "her") her(id);
   else if (a === "edit") populateEditForm(id);
   else if (a === "del" && confirm(t("conf"))) deleteAndCleanPerson(id).catch(fail);
@@ -947,6 +1030,7 @@ document.addEventListener("input", e => {
 });
 
 document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "searchBox") { e.preventDefault(); const h = $("#treeBox .p.hit"); if (h) h.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }); }
   if (e.key === "Enter" && e.target.id === "fname") {
     e.preventDefault();
     $('[data-act="addFam"]').click();
@@ -983,9 +1067,17 @@ document.addEventListener("submit", async e => {
   };
   d.bf = { f: $("#bf1").value.trim(), m: $("#bf2").value.trim(), s: $("#bf3").value.trim() };
 
+  const bad = new Set();
+  if (editingId) {
+    const st = [editingId];
+    while (st.length) { const x = st.pop(); mem.filter(m => m.father === x || m.mother === x).forEach(c => { if (!bad.has(c.id)) { bad.add(c.id); st.push(c.id); } }); }
+  }
+  if ((d.father && bad.has(d.father)) || (d.mother && bad.has(d.mother))) { toast(t("cycle")); return; }
+
   try {
     const file = $("#pp").files[0];
     if (file) d.photo = await shrink(file);
+    else if ($("#rmPhoto") && $("#rmPhoto").checked) d.photo = "";
 
     let targetId = editingId;
     if (editingId) {
@@ -1013,16 +1105,20 @@ document.addEventListener("submit", async e => {
       }
     }
 
+    const wasEdit = !!editingId;
     resetForm();
-    toast(t("saved"));
+    if (wasEdit) closeP();
+    toast(t("saved") + " \u2713");
+    if (!wasEdit && $("#pn")) $("#pn").focus();
   } catch (err) {
     fail(err);
   }
 });
 
 $("#dlgClose").addEventListener("click", () => $("#dlg").close());
-$("#bEn").addEventListener("click", () => { lang = "en"; document.documentElement.lang = "en"; render(); });
-$("#bNe").addEventListener("click", () => { lang = "ne"; document.documentElement.lang = "ne"; render(); });
+document.addEventListener("close", e => { if (e.target.id === "pdlg" && editingId) resetForm(); }, true);
+$("#bEn").addEventListener("click", () => setLang("en"));
+$("#bNe").addEventListener("click", () => setLang("ne"));
 
 const imp = document.createElement("input");
 imp.type = "file"; imp.id = "imp"; imp.accept = ".json,application/json"; imp.hidden = true;
@@ -1039,8 +1135,9 @@ imp.addEventListener("change", () => {
     if (!isCloud) {
       validKeys.forEach(k => store[k] = o[k]);
       saveLocal();
-      window.__hpNotify();
+      window.__hvNotify();
     } else if (cur) {
+      /* Fix: give each imported person a new id, then re-point father, mother and spouse links to the new ids */
       const pk = validKeys.filter(k => k.includes("/people/"));
       const map = {};
       for (const k of pk) {
@@ -1058,6 +1155,8 @@ imp.addEventListener("change", () => {
   imp.value = "";
 });
 
+if (pref("lang") === "ne") { lang = "ne"; document.documentElement.lang = "ne"; }
+if (pref("theme")) document.documentElement.dataset.theme = pref("theme");
 render();
 onAuthStateChanged(auth, u => {
   user = u; known = true;
@@ -1068,5 +1167,3 @@ onAuthStateChanged(auth, u => {
 </script>
 </body>
 </html>
-
-```
