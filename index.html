@@ -1,94 +1,192 @@
+Here is the updated **`Hamro Pusta`** (`index.html`) elevated with a **heritage heirloom aesthetic**—adding **Cormorant Garamond** and **Tiro Devanagari Hindi** to the font stack, subtle woven parchment/silk depth, refined gold-leaf borders, tactile glass-like member cards, and smoother 3D branch transitions while preserving every feature and language toggle.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hamro Vanksawali</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
+<title>Hamro Pusta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Karma:wght@500;600;700&family=Mukta:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap">
 <style>
 :root{
-  --bg:#f6f7fa;--surface:#fff;--ink:#14243a;--muted:#55627a;
-  --crimson:#b3123a;--leaf:#2f6b4f;--gold:#e0a526;--line:#d5d9e3;
+  --bg:#f5f2eb;--surface:#fcfbf8;--ink:#132238;--muted:#58657c;
+  --crimson:#a80f35;--leaf:#275e45;--gold:#d6991c;--line:#ded8ca;
+  --shadow-sm:0 2px 8px rgba(19,34,56,.06),0 1px 2px rgba(19,34,56,.04);
+  --shadow-md:0 12px 28px rgba(19,34,56,.10),0 4px 10px rgba(214,153,28,.08);
+  --shadow-lg:0 22px 44px rgba(19,34,56,.15),0 0 0 1px rgba(214,153,28,.25);
+  --font-display:"Yatra One","Cormorant Garamond",Georgia,serif;
+  --font-heading:"Rozha One","Cormorant Garamond",Georgia,serif;
+  --font-body:"Mukta","Plus Jakarta Sans",system-ui,sans-serif;
+  --font-node:"Karma","Tiro Devanagari Hindi","Cormorant Garamond",Georgia,serif;
+  --font-ui:"Plus Jakarta Sans","Mukta",system-ui,sans-serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1a2b;--surface:#172640;--ink:#eef1f7;--muted:#9fadc6;
-  --crimson:#ff5c82;--leaf:#6fcf9f;--gold:#f0bb48;--line:#2b3c5a
+  --bg:#0c1524;--surface:#142138;--ink:#f2efe9;--muted:#9aa9c4;
+  --crimson:#ff6387;--leaf:#6fd1a2;--gold:#f2be49;--line:#273856;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.28);
+  --shadow-md:0 14px 30px rgba(0,0,0,.38),0 0 0 1px rgba(242,190,73,.12);
+  --shadow-lg:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(242,190,73,.22)
 }}
 :root[data-theme="dark"]{
-  --bg:#0f1a2b;--surface:#172640;--ink:#eef1f7;--muted:#9fadc6;
-  --crimson:#ff5c82;--leaf:#6fcf9f;--gold:#f0bb48;--line:#2b3c5a
+  --bg:#0c1524;--surface:#142138;--ink:#f2efe9;--muted:#9aa9c4;
+  --crimson:#ff6387;--leaf:#6fd1a2;--gold:#f2be49;--line:#273856;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.28);
+  --shadow-md:0 14px 30px rgba(0,0,0,.38),0 0 0 1px rgba(242,190,73,.12);
+  --shadow-lg:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(242,190,73,.22)
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Mukta",system-ui,sans-serif;font-size:18px;line-height:1.5}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb,var(--gold) 10%,transparent) 0%, transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:18px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased
+}
 
 .border{
   height:28px;
-  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'><rect width='64' height='28' fill='%23b3123a'/><rect y='0' width='64' height='3' fill='%23e0a526'/><rect y='25' width='64' height='3' fill='%23e0a526'/><path d='M16 3L29 14L16 25L3 14Z' fill='%23e0a526'/><path d='M16 7L24 14L16 21L8 14Z' fill='%23b3123a'/><circle cx='16' cy='14' r='3' fill='%23fff'/><path d='M48 3L61 14L48 25L35 14Z' fill='%232f6b4f'/><path d='M48 7L56 14L48 21L40 14Z' fill='%23e0a526'/><circle cx='48' cy='14' r='3' fill='%2314243a'/></svg>") repeat-x left center
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'><rect width='64' height='28' fill='%23a80f35'/><rect y='0' width='64' height='3' fill='%23e0a526'/><rect y='25' width='64' height='3' fill='%23e0a526'/><path d='M16 3L29 14L16 25L3 14Z' fill='%23e0a526'/><path d='M16 7L24 14L16 21L8 14Z' fill='%23a80f35'/><circle cx='16' cy='14' r='3' fill='%23fcfbf8'/><path d='M48 3L61 14L48 25L35 14Z' fill='%23275e45'/><path d='M48 7L56 14L48 21L40 14Z' fill='%23e0a526'/><circle cx='48' cy='14' r='3' fill='%23132238'/></svg>") repeat-x left center
 }
 
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px 44px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px}
-.logo{font-family:"Yatra One",Georgia,serif;font-size:24px;color:var(--crimson)}
-.right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
-.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{font:inherit;font-size:15px;font-weight:600;background:none;color:var(--ink);border:0;padding:5px 14px;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px 52px}
+header{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 0;
+  border-bottom:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));
+  margin-bottom:12px
+}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--crimson) 28%,transparent))}
+.logo{
+  font-family:var(--font-display);font-size:27px;
+  background:linear-gradient(135deg,var(--crimson),color-mix(in srgb,var(--gold) 70%,var(--crimson)));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:.01em
+}
+.right{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--font-ui);font-size:14px;color:var(--muted)}
+.lang{
+  display:flex;border:1.5px solid color-mix(in srgb,var(--gold) 65%,var(--ink));
+  border-radius:999px;overflow:hidden;font-family:var(--font-ui);background:var(--surface);box-shadow:var(--shadow-sm)
+}
+.lang button{font:inherit;font-size:13px;font-weight:700;background:none;color:var(--ink);border:0;padding:6px 15px;cursor:pointer;transition:background .2s ease,color .2s ease}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h1{font-family:"Yatra One",Georgia,serif;font-weight:400;font-size:clamp(28px,5vw,42px);margin:8px 0 16px}
-.msg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted)}
+h1{font-family:var(--font-heading);font-weight:400;font-size:clamp(30px,5vw,44px);margin:10px 0 18px;letter-spacing:.01em}
+.msg{
+  background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 6%,var(--surface)),var(--surface));
+  border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));
+  border-radius:18px;padding:24px;color:var(--muted);box-shadow:var(--shadow-md)
+}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+input,select{
+  font:inherit;padding:10px 13px;border:1.5px solid var(--line);border-radius:11px;
+  background:var(--surface);color:var(--ink);min-width:0;box-shadow:var(--shadow-sm);
+  transition:border-color .2s ease,box-shadow .2s ease
+}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
 .row input{flex:1 1 220px}
-.btn{font:inherit;font-weight:700;background:var(--crimson);color:#fff;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
-.btn.sec{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
-.link{font:inherit;background:none;border:0;color:var(--crimson);font-weight:700;cursor:pointer;padding:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{font:inherit;font-size:20px;font-weight:700;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--leaf);border-radius:14px;padding:18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.cols{display:grid;grid-template-columns:1.75fr 1fr;gap:28px;align-items:start}
+.btn{
+  font-family:var(--font-ui);font-weight:700;font-size:14px;letter-spacing:.02em;
+  background:linear-gradient(135deg,var(--crimson),color-mix(in srgb,var(--crimson) 78%,#2b0510));
+  color:#fff;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
+  border-radius:11px;padding:11px 22px;cursor:pointer;box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,box-shadow .2s ease,filter .2s ease
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);filter:brightness(1.04)}
+.btn:active{transform:translateY(0)}
+.btn.sec{
+  background:var(--surface);color:var(--ink);
+  border:1.5px solid color-mix(in srgb,var(--gold) 45%,var(--line))
+}
+.link{
+  font-family:var(--font-ui);font-size:14px;background:none;border:0;
+  color:var(--crimson);font-weight:700;cursor:pointer;padding:2px 4px;border-radius:6px;
+  transition:color .2s ease,background .2s ease
+}
+.link:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{
+  font-family:var(--font-node);font-size:21px;font-weight:600;text-align:left;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--gold) 8%,var(--surface)),var(--surface));
+  color:var(--ink);border:1.5px solid color-mix(in srgb,var(--leaf) 70%,var(--gold));
+  border-radius:16px;padding:20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  box-shadow:var(--shadow-sm);transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .24s ease
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--gold)}
+.cols{display:grid;grid-template-columns:1.78fr 1fr;gap:28px;align-items:start}
 .cols > section{min-width:0}
-.form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
-.form label{display:grid;gap:3px;font-weight:600;font-size:15px}
-.form fieldset{border:1.5px dashed var(--gold);border-radius:12px;display:grid;gap:8px;padding:12px}
-.form legend{font-size:14px;color:var(--muted);padding:0 6px}
-.form-head{display:flex;justify-content:space-between;align-items:center}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.form{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 5%,var(--surface)),var(--surface));
+  border:1.5px solid color-mix(in srgb,var(--gold) 32%,var(--line));
+  border-radius:18px;padding:20px;display:grid;gap:11px;box-shadow:var(--shadow-md)
+}
+.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.form fieldset{
+  border:1.5px dashed color-mix(in srgb,var(--gold) 75%,var(--line));
+  border-radius:13px;display:grid;gap:8px;padding:13px;
+  background:color-mix(in srgb,var(--bg) 45%,transparent)
+}
+.form legend{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--muted);padding:0 8px}
+.form-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 .toolbar input{flex:1 1 200px}
-.badge{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--leaf) 16%,var(--surface));color:var(--leaf)}
+.badge{
+  font-family:var(--font-ui);font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  padding:5px 13px;border-radius:999px;
+  background:color-mix(in srgb,var(--leaf) 15%,var(--surface));
+  color:var(--leaf);border:1px solid color-mix(in srgb,var(--leaf) 35%,transparent)
+}
 
 /* Plain Family Name at Top of Tree */
 .tree-top-name{
   position:relative;
   z-index:1;
-  font-family:"Yatra One",Georgia,serif;
+  font-family:var(--font-display);
   font-weight:400;
-  font-size:clamp(26px,3.8vw,38px);
+  font-size:clamp(28px,4.2vw,42px);
   line-height:1.2;
-  color:var(--crimson);
+  background:linear-gradient(135deg,var(--crimson),color-mix(in srgb,var(--gold) 65%,var(--crimson)));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
   text-align:center;
-  margin:0 0 18px 0
+  margin:0 0 20px 0;
+  transform-style:preserve-3d;
+  animation:crestFloat 5.5s ease-in-out infinite
+}
+@keyframes crestFloat{
+  0%,100%{transform:translateZ(14px) rotateX(0deg)}
+  50%{transform:translateZ(22px) rotateX(4deg)}
 }
 
-/* Ornate Tree Container */
+/* Ornate 3D Tree Container */
 .tree-stage{
   position:relative;
+  perspective:1250px;
+  perspective-origin:50% 18%;
   background:
-    radial-gradient(circle at center, color-mix(in srgb,var(--gold) 12%,transparent) 0%, transparent 68%),
+    radial-gradient(circle at 50% 15%, color-mix(in srgb,var(--gold) 15%,transparent) 0%, transparent 65%),
+    radial-gradient(circle at 85% 85%, color-mix(in srgb,var(--leaf) 9%,transparent) 0%, transparent 55%),
     var(--surface);
-  border:2px solid color-mix(in srgb,var(--gold) 70%,var(--line));
-  border-radius:18px;
-  padding:20px;
+  border:2px solid color-mix(in srgb,var(--gold) 78%,var(--line));
+  border-radius:22px;
+  padding:24px 22px;
   overflow:hidden;
   overflow:clip;
-  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--crimson) 10%,transparent)
+  box-shadow:var(--shadow-lg),inset 0 0 0 4px color-mix(in srgb,var(--crimson) 10%,transparent)
 }
 .tree-stage::before{
   content:"";
-  position:absolute;inset:8px;
-  border:1px dashed color-mix(in srgb,var(--leaf) 45%,transparent);
-  border-radius:12px;
+  position:absolute;inset:9px;
+  border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--leaf));
+  border-radius:15px;
   pointer-events:none;
   z-index:0
 }
@@ -100,10 +198,15 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
   pointer-events:none;
   z-index:0
 }
-#treeBox{position:relative;z-index:1;overflow-x:auto;padding:8px 4px}
+#treeBox{position:relative;z-index:1;overflow-x:auto;padding:12px 6px}
 
-/* Real Top-Down Family Tree Branches */
-.ft-tree{display:inline-flex;justify-content:center;min-width:100%}
+/* Real Top-Down 3D Family Tree Branches */
+.ft-tree{
+  display:inline-flex;
+  justify-content:center;
+  min-width:100%;
+  transform-style:preserve-3d
+}
 .ft-tree ul{
   display:flex;
   justify-content:center;
@@ -111,7 +214,8 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
   list-style:none;
   margin:0;
   padding:22px 0 0 0;
-  position:relative
+  position:relative;
+  transform-style:preserve-3d
 }
 .ft-tree ul.ft-roots{padding-top:0;gap:36px;flex-wrap:wrap}
 
@@ -122,8 +226,10 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
   left:50%;
   width:2.5px;
   height:22px;
-  background:color-mix(in srgb,var(--leaf) 75%,var(--gold));
-  transform:translateX(-50%)
+  background:linear-gradient(to bottom,var(--gold),var(--leaf));
+  transform:translateX(-50%) translateZ(4px);
+  transform-origin:top center;
+  animation:stemGrow .55s cubic-bezier(.22,1,.36,1) var(--d,0ms) both
 }
 .ft-tree ul.ft-roots::before{display:none}
 
@@ -132,7 +238,8 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
   flex-direction:column;
   align-items:center;
   position:relative;
-  padding:22px 10px 0 10px
+  padding:22px 10px 0 10px;
+  transform-style:preserve-3d
 }
 .ft-tree ul.ft-roots > li{padding-top:0}
 
@@ -143,10 +250,12 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
   top:0;
   width:50%;
   height:22px;
-  border-top:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))
+  border-top:2.5px solid color-mix(in srgb,var(--leaf) 72%,var(--gold));
+  transform:translateZ(3px);
+  animation:limbReveal .5s ease-out var(--d,0ms) both
 }
-.ft-tree li::before{left:0;border-right:1.25px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))}
-.ft-tree li::after{right:0;border-left:1.25px solid color-mix(in srgb,var(--leaf) 75%,var(--gold))}
+.ft-tree li::before{left:0;border-right:1.25px solid color-mix(in srgb,var(--leaf) 72%,var(--gold))}
+.ft-tree li::after{right:0;border-left:1.25px solid color-mix(in srgb,var(--leaf) 72%,var(--gold))}
 
 .ft-tree li:only-child{padding-top:22px}
 .ft-tree li:only-child::before,
@@ -158,28 +267,71 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
   left:50%;
   width:2.5px;
   height:22px;
-  background:color-mix(in srgb,var(--leaf) 75%,var(--gold));
-  transform:translateX(-50%)
+  background:linear-gradient(to bottom,var(--gold),var(--leaf));
+  transform:translateX(-50%) translateZ(4px);
+  transform-origin:top center;
+  animation:stemGrow .5s cubic-bezier(.22,1,.36,1) var(--d,0ms) both
 }
 
 .ft-tree li:first-child::before{border-top:none;border-right:none}
 .ft-tree li:last-child::after{border-top:none;border-left:none}
-.ft-tree li:first-child:not(:only-child)::after{border-left:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold));border-radius:8px 0 0 0}
-.ft-tree li:last-child:not(:only-child)::before{border-right:2.5px solid color-mix(in srgb,var(--leaf) 75%,var(--gold));border-radius:0 8px 0 0}
+.ft-tree li:first-child:not(:only-child)::after{border-left:2.5px solid color-mix(in srgb,var(--leaf) 72%,var(--gold));border-radius:8px 0 0 0}
+.ft-tree li:last-child:not(:only-child)::before{border-right:2.5px solid color-mix(in srgb,var(--leaf) 72%,var(--gold));border-radius:0 8px 0 0}
 
 .ft-tree ul.ft-roots > li::before,
 .ft-tree ul.ft-roots > li::after,
 .ft-tree ul.ft-roots > li > .ft-node::before{display:none}
 
-.ft-node{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.ft-node{
+  position:relative;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  transform-style:preserve-3d;
+  transform-origin:top center;
+  animation:branchOut3D .65s cubic-bezier(.2,1.15,.32,1) var(--d,0ms) both
+}
+
+@keyframes branchOut3D{
+  0%{
+    opacity:0;
+    transform:translate3d(0, -18px, -70px) rotateX(-28deg) scale(.86)
+  }
+  65%{
+    opacity:1;
+    transform:translate3d(0, 2px, 14px) rotateX(5deg) scale(1.02)
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(0, 0, calc(var(--z, 0) * 8px)) rotateX(0deg) scale(1)
+  }
+}
+
+@keyframes stemGrow{
+  0%{opacity:0;transform:translateX(-50%) scaleY(0)}
+  100%{opacity:1;transform:translateX(-50%) scaleY(1)}
+}
+
+@keyframes limbReveal{
+  0%{opacity:0}
+  100%{opacity:1}
+}
 
 .couple{
-  display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;
-  background:color-mix(in srgb,var(--bg) 86%,var(--surface));
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:6px 10px;
-  white-space:nowrap
+  display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 8%,var(--surface)),color-mix(in srgb,var(--bg) 82%,var(--surface)));
+  border:1px solid color-mix(in srgb,var(--gold) 36%,var(--line));
+  border-radius:16px;
+  padding:7px 11px;
+  white-space:nowrap;
+  transform-style:preserve-3d;
+  box-shadow:var(--shadow-md);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease
+}
+.couple:hover{
+  transform:translate3d(0, -3px, 18px) rotateX(5deg);
+  box-shadow:var(--shadow-lg);
+  border-color:color-mix(in srgb,var(--gold) 75%,var(--line))
 }
 
 /* Braided Marriage Rope */
@@ -190,7 +342,8 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
   height:18px;
   margin:0 2px;
   position:relative;
-  flex-shrink:0
+  flex-shrink:0;
+  transform:translateZ(6px)
 }
 .rope::before{
   content:"";
@@ -206,7 +359,7 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
     var(--crimson) 4px,
     var(--crimson) 8px
   );
-  box-shadow:0 1px 1px rgba(0,0,0,.22)
+  box-shadow:0 1px 2px rgba(0,0,0,.24)
 }
 .rope::after{
   content:"";
@@ -216,57 +369,71 @@ input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border
   transform:translate(-50%,-50%) rotate(45deg);
   background:var(--crimson);
   border:2px solid var(--gold);
-  border-radius:2px
+  border-radius:2px;
+  box-shadow:0 0 6px color-mix(in srgb,var(--gold) 45%,transparent)
 }
 
-.p-wrap{display:inline-flex;align-items:center;gap:2px}
+.p-wrap{display:inline-flex;align-items:center;gap:2px;transform-style:preserve-3d}
 .p{
-  font:inherit;font-size:15px;font-weight:700;
+  font-family:var(--font-node);font-size:16.5px;font-weight:600;
   background:var(--surface);color:var(--ink);
-  border:2px solid var(--leaf);border-radius:11px;
-  padding:4px 10px;display:inline-flex;align-items:center;
-  box-shadow:0 2px 6px rgba(20,36,58,.05)
+  border:1.5px solid var(--leaf);border-radius:12px;
+  padding:5px 11px;display:inline-flex;align-items:center;
+  transform:translateZ(8px);
+  box-shadow:var(--shadow-sm);
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease,border-color .22s ease
 }
 .p.m{border-left:5px solid var(--leaf)}
-.p small{font-weight:400;color:var(--muted);margin-left:5px}
+.p small{font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--muted);margin-left:7px;letter-spacing:.01em}
 button.p.f{border-color:var(--crimson);border-left:5px solid var(--crimson);cursor:pointer}
-button.p.f:hover{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
+button.p.f:hover{background:color-mix(in srgb,var(--gold) 18%,var(--surface));box-shadow:var(--shadow-md);transform:translate3d(0,-2px,14px) rotateY(-4deg)}
 button.p.m{cursor:pointer}
-button.p.m:hover{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
-.p.hit{background:color-mix(in srgb,var(--gold) 32%,var(--surface));border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
-.act-icon{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:2px 4px;border-radius:6px}
-.act-icon:hover{background:var(--line);color:var(--ink)}
-.hint{color:var(--muted);font-size:15px}
+button.p.m:hover{background:color-mix(in srgb,var(--gold) 18%,var(--surface));box-shadow:var(--shadow-md);transform:translate3d(0,-2px,14px) rotateY(4deg)}
+.p.hit{background:color-mix(in srgb,var(--gold) 30%,var(--surface));border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 38%,transparent)}
+.act-icon{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:3px 5px;border-radius:7px;transition:transform .2s ease,background .2s ease,color .2s ease}
+.act-icon:hover{background:color-mix(in srgb,var(--gold) 20%,var(--line));color:var(--ink);transform:scale(1.12)}
+.hint{color:var(--muted);font-size:15px;font-style:italic}
 .sp-list{display:flex;flex-wrap:wrap;gap:6px}
-.sp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
-dialog{border:0;border-radius:18px;padding:22px;width:min(92vw,520px);background:var(--surface);color:var(--ink)}
-dialog::backdrop{background:rgba(10,20,40,.55)}
-dialog h2{font-family:"Yatra One",Georgia,serif;font-weight:400;margin:0 0 10px;font-size:24px}
-dialog li{margin:4px 0}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;display:none;max-width:90vw;z-index:50}
+.sp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:999px;padding:3px 11px;font-size:13.5px;font-family:var(--font-ui)}
+dialog{
+  border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line));
+  border-radius:20px;padding:24px;width:min(92vw,520px);
+  background:linear-gradient(170deg,color-mix(in srgb,var(--gold) 7%,var(--surface)),var(--surface));
+  color:var(--ink);box-shadow:var(--shadow-lg)
+}
+dialog::backdrop{background:rgba(8,15,28,.62);backdrop-filter:blur(3px)}
+dialog h2{font-family:var(--font-heading);font-weight:400;margin:0 0 12px;font-size:27px;color:var(--crimson)}
+dialog li{margin:5px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:12px;display:none;max-width:90vw;z-index:50;font-family:var(--font-ui);font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lg);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
 @media(max-width:860px){.cols{grid-template-columns:1fr}}
-.av{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;display:inline-grid;place-items:center;background:var(--line);font-size:12px;font-weight:700;flex-shrink:0}
+.av{width:27px;height:27px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:7px;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--gold) 18%,var(--line));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-family:var(--font-ui);font-size:12px;font-weight:700;flex-shrink:0}
+
+@media(prefers-reduced-motion:reduce){
+  .tree-top-name,.ft-node,.ft-tree ul::before,.ft-tree li::before,.ft-tree li::after,.ft-tree li:only-child > .ft-node::before{animation:none!important}
+  .couple,.p,.btn,.card{transition:none!important}
+}
 
 @page{size:landscape;margin:10mm}
 @media print{
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transform:none!important}
   html,body{background:#fff!important;color:#14243a!important;font-size:12pt;line-height:1.3;margin:0!important;padding:0!important}
   .wrap{max-width:none!important;padding:0!important;margin:0!important}
   header .right,form,.toolbar,.act-icon,.hint,#invBox,button[data-act="back"],#toast,dialog{display:none!important}
   header{padding:0 0 6px 0!important;border-bottom:1.5px solid #d5d9e3}
   .border{height:16px}
-  .tree-top-name{color:#b3123a!important;font-size:24pt!important;margin:0 0 12px 0!important;break-inside:avoid}
+  .tree-top-name{color:#b3123a!important;-webkit-text-fill-color:#b3123a!important;font-size:24pt!important;margin:0 0 12px 0!important;break-inside:avoid}
   .cols{display:block!important}
   .tree-stage{
     background:#fff!important;
     border:2px solid #e0a526!important;
     box-shadow:none!important;
     padding:14px!important;
-    overflow:visible!important
+    overflow:visible!important;
+    perspective:none!important
   }
   #treeBox{overflow:visible!important;padding:0!important}
-  .ft-tree{min-width:0!important;width:100%!important;transform:scale(0.88);transform-origin:top center}
-  .couple{background:#f9fafc!important;border:1px solid #cbd2df!important;padding:3px 7px!important;break-inside:avoid}
+  .ft-tree{min-width:0!important;width:100%!important;transform:scale(0.88)!important;transform-origin:top center}
+  .couple{background:#f9fafc!important;border:1px solid #cbd2df!important;padding:3px 7px!important;break-inside:avoid;box-shadow:none!important}
   .p{background:#fff!important;color:#14243a!important;box-shadow:none!important;padding:2px 8px!important;font-size:11pt!important}
   .p.m{border-color:#2f6b4f!important;border-left:4px solid #2f6b4f!important}
   button.p.f{border-color:#b3123a!important;border-left:4px solid #b3123a!important}
@@ -279,7 +446,7 @@ dialog li{margin:4px 0}
 <div class="border" aria-hidden="true"></div>
 <div class="wrap">
 <header>
-  <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#b3123a"/><path d="M24 41V26M24 31L15 23M24 28L33 20M24 26V15" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="15" cy="21" r="4.5" fill="#e0a526"/><circle cx="33" cy="18" r="4.5" fill="#e0a526"/><circle cx="24" cy="12" r="5" fill="#e0a526"/><circle cx="24" cy="41" r="2.5" fill="#fff"/></svg><span class="logo" id="logo"></span></div>
+  <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#a80f35"/><path d="M24 41V26M24 31L15 23M24 28L33 20M24 26V15" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="15" cy="21" r="4.5" fill="#e0a526"/><circle cx="33" cy="18" r="4.5" fill="#e0a526"/><circle cx="24" cy="12" r="5" fill="#e0a526"/><circle cx="24" cy="41" r="2.5" fill="#fff"/></svg><span class="logo" id="logo"></span></div>
   <div class="right"><span id="who"></span>
     <div class="lang" role="group" aria-label="Language"><button id="bEn" aria-pressed="true">English</button><button id="bNe" aria-pressed="false">नेपाली</button></div></div>
 </header>
@@ -299,12 +466,14 @@ const FIREBASE_CONFIG = null;
 let initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged;
 let getFirestore, collection, doc, where, query, arrayUnion, arrayRemove, onSnapshot, addDoc, updateDoc, deleteDoc;
 
-const KEY = "hamro-vanksawali-data-v2";
-const OLD_KEY = "hamro-vanksawali-data";
+const KEY = "hamro-pusta-data-v1";
+const OLD_KEYS = ["hamro-vanksawali-data-v2", "hamro-vanksawali-data"];
 let store = {};
 try {
-  /* Fix: if nothing is saved under the new name yet, carry over the tree saved by the earlier file */
-  store = JSON.parse(localStorage.getItem(KEY) || "null") || JSON.parse(localStorage.getItem(OLD_KEY) || "{}") || {};
+  store = JSON.parse(localStorage.getItem(KEY) || "null")
+    || JSON.parse(localStorage.getItem(OLD_KEYS[0]) || "null")
+    || JSON.parse(localStorage.getItem(OLD_KEYS[1]) || "{}")
+    || {};
 } catch (e) { store = {}; }
 const subs = [];
 let seq = Date.now();
@@ -344,7 +513,7 @@ if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
     return { docs: ks.map(k => ({ id: k.slice(pre.length), data: () => JSON.parse(JSON.stringify(store[k])) })) };
   };
   const notify = () => subs.forEach(s => s.cb(snap(s.q)));
-  window.__hvNotify = notify;
+  window.__hpNotify = notify;
   onSnapshot = (q, cb) => {
     const s = { q, cb };
     subs.push(s);
@@ -373,7 +542,7 @@ function exportData() {
   const b = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(b);
-  a.download = "hamro-vanksawali-backup.json";
+  a.download = "hamro-pusta-backup.json";
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -391,7 +560,7 @@ function buildCloudSnapshot() {
 
 const L = {
   en: {
-    logo: "Hamro Vanksawali", exportB: "Save backup", importB: "Open backup", imported: "Backup opened.", badFile: "This file could not be opened.",
+    logo: "Hamro Pusta", exportB: "Save backup", importB: "Open backup", imported: "Backup opened.", badFile: "This file could not be opened.",
     local: "Offline mode: saved on this device. Use \u201cSave backup\u201d to share with relatives or switch devices.",
     cloudNote: "Cloud sync active: changes update live for invited relatives.",
     load: "Loading\u2026", welcome: "Keep your family tree safe and share it with your relatives.",
@@ -413,10 +582,10 @@ const L = {
     searchPh: "Search name or birth year\u2026", print: "Print / PDF", membersCount: "members", saved: "Saved."
   },
   ne: {
-    logo: "हाम्रो वंशावली", exportB: "ब्याकअप सेभ", importB: "ब्याकअप खोल्नुहोस्", imported: "ब्याकअप खुल्यो।", badFile: "यो फाइल खोल्न सकिएन।",
+    logo: "हाम्रो पुस्ता", exportB: "ब्याकअप सेभ", importB: "ब्याकअप खोल्नुहोस्", imported: "ब्याकअप खुल्यो।", badFile: "यो फाइल खोल्न सकिएन।",
     local: "अफलाइन मोड: यही डिभाइसमा सेभ हुन्छ। आफन्तलाई पठाउन \u201cब्याकअप सेभ\u201d प्रयोग गर्नुहोस्।",
     cloudNote: "क्लाउड सिङ्क सक्रिय छ: निमन्त्रित आफन्तहरूले तुरुन्तै देख्न सक्छन्।",
-    load: "लोड हुँदैछ\u2026", welcome: "आफ्नो वंशावली सुरक्षित राख्नुहोस् र आफन्तसँग बाँड्नुहोस्।",
+    load: "लोड हुँदैछ\u2026", welcome: "आफ्नो पुस्ता सुरक्षित राख्नुहोस् र आफन्तसँग बाँड्नुहोस्।",
     signIn: "Google बाट साइन इन गर्नुहोस्", signOut: "साइन आउट",
     inApp: "साइन इन नभए यो लिङ्क WhatsApp वा Facebook भित्र होइन, Chrome वा Safari मा खोल्नुहोस्।",
     families: "तपाईंका परिवार", famPh: "जस्तै: थापा मगर परिवार", addFam: "परिवार थप्नुहोस्",
@@ -499,8 +668,8 @@ function render() {
       '<div class="form-head"><strong id="formTitle">' + t("add") + '</strong><button type="button" class="link" id="cancelEdit" hidden>' + t("cancel") + "</button></div>" +
       "<label>" + t("name") + '<input id="pn" required maxlength="60"></label>' +
       "<label>" + t("gender") + '<select id="pg"><option value="m">' + t("m") + '</option><option value="f">' + t("f") + "</option></select></label>" +
-      "<label>" + t("born") + '<input id="pb" inputmode="numeric" maxlength="4"></label>' +
-      "<label>" + t("photo") + '<input id="pp" type="file" accept="image/*"></label>' +
+      "<label>" + t("born") + '<input id="pb" inputmode="numeric" maxlength="4"></label>" +
+      "<label>" + t("photo") + '<input id="pp" type="file" accept="image/*"></label>" +
       "<label>" + t("father") + '<select id="pfa"></select></label>' +
       "<label>" + t("mother") + '<select id="pmo"></select></label>' +
       '<div id="spChips" class="sp-list"></div>' +
@@ -519,9 +688,9 @@ function setWatermark() {
   const st = $(".tree-stage");
   if (!st || !cur) return;
   const name = cur.name || "", fs = 30, w = Math.max(280, Math.round(name.length * fs * 0.65) + 80), h = 110;
-  const col = (getComputedStyle(document.documentElement).getPropertyValue("--crimson") || "#b3123a").trim();
+  const col = (getComputedStyle(document.documentElement).getPropertyValue("--crimson") || "#a80f35").trim();
   const x = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + (h * 2) + '"><g font-family="Georgia, Noto Serif Devanagari, Mukta, serif" font-size="' + fs + '" font-weight="700" fill="' + col + '" fill-opacity="0.12" text-anchor="middle">' +
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + (h * 2) + '"><g font-family="Karma, Tiro Devanagari Hindi, Georgia, serif" font-size="' + fs + '" font-weight="700" fill="' + col + '" fill-opacity="0.11" text-anchor="middle">' +
     '<text x="' + (w / 2) + '" y="' + (h / 2 + 10) + '">' + x(name) + "</text>" +
     '<text x="0" y="' + (h * 1.5 + 10) + '">' + x(name) + "</text>" +
     '<text x="' + w + '" y="' + (h * 1.5 + 10) + '">' + x(name) + "</text></g></svg>";
@@ -636,19 +805,21 @@ function draw() {
     return '<span class="p-wrap">' + c + actions + "</span>";
   };
 
-  const node = p => {
+  let order = 0;
+  const node = (p, depth = 0) => {
     if (seen[p.id]) return "";
     seen[p.id] = 1;
+    const delay = (order++) * 75;
     const sps = getSpouses(p).map(id => by[id]).filter(s => s && !seen[s.id]);
     sps.forEach(s => seen[s.id] = 1);
     const parentIds = [p.id, ...sps.map(s => s.id)];
     const kids = [...new Set(parentIds.flatMap(i => byParent[i] || []))].filter(c => !seen[c.id]);
-    return '<li><div class="ft-node"><div class="couple">' + card(p) + sps.map(s => '<span class="rope" aria-hidden="true"></span>' + card(s)).join("") + "</div></div>" +
-      (kids.length ? "<ul>" + kids.map(node).join("") + "</ul>" : "") + "</li>";
+    return '<li style="--d:' + delay + 'ms;--z:' + depth + '"><div class="ft-node" style="--d:' + delay + 'ms;--z:' + depth + '"><div class="couple">' + card(p) + sps.map(s => '<span class="rope" aria-hidden="true"></span>' + card(s)).join("") + "</div></div>" +
+      (kids.length ? '<ul style="--d:' + (delay + 45) + 'ms">' + kids.map(k => node(k, depth + 1)).join("") + "</ul>" : "") + "</li>";
   };
 
   const roots = mem.filter(isRoot);
-  const html = roots.map(node).join("") + mem.filter(m => !seen[m.id]).map(node).join("");
+  const html = roots.map(r => node(r, 0)).join("") + mem.filter(m => !seen[m.id]).map(m => node(m, 0)).join("");
   box.innerHTML = html ? '<div class="ft-tree"><ul class="ft-roots">' + html + "</ul></div>" : '<p class="hint">' + t("emptyTree") + "</p>";
 }
 
@@ -868,7 +1039,7 @@ imp.addEventListener("change", () => {
     if (!isCloud) {
       validKeys.forEach(k => store[k] = o[k]);
       saveLocal();
-      window.__hvNotify();
+      window.__hpNotify();
     } else if (cur) {
       const pk = validKeys.filter(k => k.includes("/people/"));
       const map = {};
@@ -897,3 +1068,5 @@ onAuthStateChanged(auth, u => {
 </script>
 </body>
 </html>
+
+```
