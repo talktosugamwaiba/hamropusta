@@ -375,7 +375,46 @@ header{border-bottom:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));ma
 #pdlg .form{margin:0}
 #pdlg .form-head{gap:10px}
 #pdlg .form-head > div,#pdlg .form-head button{white-space:nowrap}
-@media print{.zoom,.toolbar,.tg,.fab,.note,.famtools{display:none!important}#treeBox{zoom:1!important}}
+dialog{max-height:88vh;overflow:auto}
+#toast .toastbtn{color:var(--gold);margin-left:8px}
+@supports not (color:color-mix(in srgb,red,blue)){
+  .couple,.p,.card,.form,.fam-banner,.tree-stage,dialog,.note,.msg,.btn.sec,.badge{background:var(--surface)!important;border-color:var(--line)!important}
+  .tree-stage{border-color:var(--gold)!important}
+}
+
+/* ===== Printed frame shop ===== */
+.frame-shop{margin-top:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 7%,var(--surface)),var(--surface));border:2px solid color-mix(in srgb,var(--gold) 58%,var(--line));border-radius:20px;padding:22px;box-shadow:var(--sh2)}
+.frame-shop-head h2{margin:0 0 4px;font-size:clamp(22px,3vw,30px)}
+.frame-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:14px 0}
+.frame-card{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;display:grid;gap:8px;align-content:start;transition:transform .2s,border-color .2s,box-shadow .2s}
+.frame-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 75%,var(--line));box-shadow:var(--sh2)}
+.frame-card.selected{border-color:var(--crimson);box-shadow:0 0 0 3px color-mix(in srgb,var(--crimson) 18%,transparent)}
+.frame-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 12px/1 "Plus Jakarta Sans",system-ui,sans-serif}
+.frame-code{background:var(--crimson);color:#fff;padding:3px 9px;border-radius:999px}
+.frame-preview{padding:11px;border-radius:8px;background-color:var(--fb,#c88d14);background-image:var(--pat,none);background-size:var(--pt,28px);box-shadow:inset 0 0 0 2px rgba(0,0,0,.18),var(--sh1)}
+.mini-tree{background:#fbf3e0;color:#2a2418;border-radius:3px;padding:10px 6px;display:grid;gap:6px;justify-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.mini-pill{font:600 10px/1 "Karma",Georgia,serif;border:1px solid #8a6d2a;border-radius:999px;padding:3px 8px;background:#fffaf0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-row{display:flex;gap:6px}
+.frame-name{font-family:"Karma","Tiro Devanagari Hindi",Georgia,serif;font-weight:700;font-size:17px}
+.frame-desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.35}
+.order-panel{border-top:1px dashed color-mix(in srgb,var(--gold) 60%,var(--line));padding-top:16px;display:grid;gap:12px}
+.selected-summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:12px;padding:10px 14px;font-size:15px}
+.order-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.order-grid label{display:grid;gap:3px;font-weight:600;font-size:14px}
+.order-box{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--bg) 70%,var(--surface));border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted)}
+.order-actions{display:flex;gap:10px;flex-wrap:wrap}
+.f-mithila{--fb:#f4c430;--pt:30px;--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><rect width='30' height='30' fill='%23f4c430'/><path d='M15 3L27 15L15 27L3 15Z' fill='%23c1272d'/><path d='M15 8L22 15L15 22L8 15Z' fill='%23fff3c4'/><circle cx='15' cy='15' r='2.6' fill='%231d6fa5'/><circle cx='2' cy='2' r='1.8' fill='%232e7d32'/><circle cx='28' cy='2' r='1.8' fill='%232e7d32'/><circle cx='2' cy='28' r='1.8' fill='%232e7d32'/><circle cx='28' cy='28' r='1.8' fill='%232e7d32'/></svg>")}
+.f-newari{--fb:#4a2412;--pt:22px;--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><rect width='22' height='22' fill='%234a2412'/><path d='M11 1L21 11L11 21L1 11Z' fill='none' stroke='%23d3a05a' stroke-width='1.6'/><path d='M11 6L16 11L11 16L6 11Z' fill='%238c2f1f' stroke='%23d3a05a' stroke-width='1'/><circle cx='11' cy='11' r='1.4' fill='%23d3a05a'/></svg>")}
+.f-newari .mini-tree{background:#f3e3c8}
+.f-tamang{--fb:#151515;--pt:26px;--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='18'><rect width='26' height='18' fill='%23151515'/><rect y='7' width='26' height='4' fill='%23c1272d'/><path d='M0 18L6.5 11L13 18ZM13 18L19.5 11L26 18ZM0 0L6.5 7L13 0ZM13 0L19.5 7L26 0Z' fill='%23fff'/></svg>")}
+.f-tharu{--fb:#b5532b;--pt:18px;--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18'><rect width='18' height='18' fill='%23b5532b'/><circle cx='9' cy='9' r='3' fill='%23f7e6c8'/><circle cx='9' cy='9' r='1.2' fill='%23b5532b'/><circle cx='0' cy='0' r='1.5' fill='%23f7e6c8'/><circle cx='18' cy='0' r='1.5' fill='%23f7e6c8'/><circle cx='0' cy='18' r='1.5' fill='%23f7e6c8'/><circle cx='18' cy='18' r='1.5' fill='%23f7e6c8'/></svg>")}
+.f-sherpa{--fb:#1e2f6b;--pt:30px;--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><rect width='30' height='30' fill='%231e2f6b'/><circle cx='15' cy='15' r='9' fill='none' stroke='%23d4a437' stroke-width='1.6'/><circle cx='15' cy='15' r='3.4' fill='%23d4a437'/><path d='M15 2V6M15 24V28M2 15H6M24 15H28' stroke='%23d4a437' stroke-width='1.4'/></svg>")}
+.f-dhaka{--fb:#a80f35;--pt:44px;--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'><rect width='64' height='28' fill='%23a80f35'/><rect y='0' width='64' height='3' fill='%23e0a526'/><rect y='25' width='64' height='3' fill='%23e0a526'/><path d='M16 3L29 14L16 25L3 14Z' fill='%23e0a526'/><path d='M16 7L24 14L16 21L8 14Z' fill='%23a80f35'/><circle cx='16' cy='14' r='3' fill='%23fcfbf8'/><path d='M48 3L61 14L48 25L35 14Z' fill='%23275e45'/><path d='M48 7L56 14L48 21L40 14Z' fill='%23e0a526'/><circle cx='48' cy='14' r='3' fill='%23132238'/></svg>")}
+.f-royal{--fb:#c88d14;--pt:100%;--pat:linear-gradient(135deg,#d9a21b,#f3d27a 50%,#b9810f)}
+.f-royal .mini-tree{box-shadow:inset 0 0 0 3px #a80f35}
+.f-teak{--fb:#5b3517;--pt:100%;--pat:repeating-linear-gradient(90deg,#5b3517 0 6px,#6b4020 6px 9px,#4a2a12 9px 14px)}
+.f-teak .mini-tree{box-shadow:inset 0 0 0 3px #c9a24a}
+@media print{.zoom,.toolbar,.tg,.fab,.note,.famtools,.frame-shop{display:none!important}#treeBox{zoom:1!important}}
 </style>
 </head>
 <body>
@@ -399,8 +438,47 @@ header{border-bottom:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));ma
    Firebase Web App config object here (apiKey, authDomain, projectId, appId). */
 const FIREBASE_CONFIG = null;
 
+/* ===== PRINTED FRAME SHOP: edit these to change what you sell ===== */
+const ORDER_GMAIL = "contacthamropusta@gmail.com";
+/* price = starting estimate in NPR. Change prices, names and descriptions here. */
+const FRAME_DESIGNS = [
+  { code: "FR-01", cls: "f-mithila", en: "Mithila (Madhubani) Art", ne: "मिथिला (मधुबनी) कला",
+    enDesc: "Inspired by the Madhubani paintings of Janakpur: bold red, yellow and green with lotus diamonds.",
+    neDesc: "जनकपुरको मधुबनी चित्रकलाबाट प्रेरित: रातो, पहेँलो र हरियो रङमा कमलको बुट्टा।", price: 2400 },
+  { code: "FR-02", cls: "f-newari", en: "Newari Carved Window", ne: "नेवार काठे झ्याल",
+    enDesc: "Inspired by carved Newar window lattices (ankhijhyal) of Bhaktapur and Patan: dark wood with gold lines.",
+    neDesc: "भक्तपुर र पाटनका नेवार आँखीझ्यालबाट प्रेरित: गाढा काठमा सुनौलो रेखा।", price: 2600 },
+  { code: "FR-03", cls: "f-tamang", en: "Tamang Weave", ne: "तामाङ बुनाइ",
+    enDesc: "Inspired by Tamang weaving: bold black, red and white zigzag.",
+    neDesc: "तामाङ बुनाइबाट प्रेरित: कालो, रातो र सेतो ज्यागज्याग बुट्टा।", price: 2100 },
+  { code: "FR-04", cls: "f-tharu", en: "Tharu Mud-Wall Art", ne: "थारु भित्तेकला",
+    enDesc: "Inspired by Tharu wall art of the Terai: warm clay red with cream dot patterns.",
+    neDesc: "तराईको थारु भित्तेकलाबाट प्रेरित: माटो रङमा क्रीम थोप्लाको बुट्टा।", price: 2100 },
+  { code: "FR-05", cls: "f-sherpa", en: "Himalayan Brocade", ne: "हिमाली ब्रोकेड",
+    enDesc: "Inspired by Himalayan brocade (Sherpa and Tibetan style): deep blue with gold medallions.",
+    neDesc: "हिमाली ब्रोकेडबाट प्रेरित: गाढा नीलोमा सुनौलो चक्रको बुट्टा।", price: 2300 },
+  { code: "FR-06", cls: "f-dhaka", en: "Dhaka Fabric Heritage", ne: "ढाका कपडा हेरिटेज",
+    enDesc: "Inspired by the Dhaka cloth of the Nepali topi: crimson, gold and green diamonds.",
+    neDesc: "नेपाली टोपीको ढाका कपडाबाट प्रेरित: सिम्रिक, सुनौलो र हरियो हीरा।", price: 1900 },
+  { code: "FR-07", cls: "f-royal", en: "Royal Crimson & Gold", ne: "शाही सिम्रिक र सुनौलो",
+    enDesc: "Gold-trimmed border with a warm cream mat.",
+    neDesc: "सुनौलो किनारा र क्रीम म्याट सहितको शाही फ्रेम।", price: 1800 },
+  { code: "FR-08", cls: "f-teak", en: "Classic Teak Wood", ne: "क्लासिक सागौन काठ",
+    enDesc: "Dark teak-wood moulding with a thin gold inner line.",
+    neDesc: "गाढा सागौन काठको फ्रेम र पातलो सुनौलो भित्री रेखा।", price: 2200 }
+];
+const FRAME_SIZES = [
+  { code: "SZ-M", label: "12\u00d716 in (Medium)", add: 0 },
+  { code: "SZ-L", label: "16\u00d724 in (Large)", add: 900 },
+  { code: "SZ-XL", label: "24\u00d736 in (Grand Hall)", add: 1800 }
+];
+let selFrame = FRAME_DESIGNS[0].code, selSize = FRAME_SIZES[0].code, orderQty = 1;
+const orderForm = { name: "", phone: "", addr: "", note: "" };
+const orderRef = "HP-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+
 let initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged;
-let getFirestore, collection, doc, where, query, arrayUnion, arrayRemove, onSnapshot, addDoc, updateDoc, deleteDoc;
+let getFirestore, collection, doc, where, query, arrayUnion, arrayRemove, onSnapshot, addDoc, updateDoc, deleteDoc, setDoc;
 
 const KEY = "hamro-pusta-data-v1";
 const OLD_KEYS = ["hamro-vanksawali-data-v2", "hamro-vanksawali-data"];
@@ -425,7 +503,7 @@ if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
   const fsMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
   ({ initializeApp } = appMod);
   ({ getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = authMod);
-  ({ getFirestore, collection, doc, where, query, arrayUnion, arrayRemove, onSnapshot, addDoc, updateDoc, deleteDoc } = fsMod);
+  ({ getFirestore, collection, doc, where, query, arrayUnion, arrayRemove, onSnapshot, addDoc, updateDoc, deleteDoc, setDoc } = fsMod);
 } else {
   initializeApp = () => ({});
   getAuth = () => ({});
@@ -468,6 +546,7 @@ if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
     }
     saveLocal(); notify(); return Promise.resolve();
   };
+  setDoc = (r, d) => { store[r.path] = JSON.parse(JSON.stringify(d)); saveLocal(); notify(); return Promise.resolve(); };
   deleteDoc = r => { delete store[r.path]; saveLocal(); notify(); return Promise.resolve(); };
 }
 
@@ -501,7 +580,7 @@ function buildCloudSnapshot() {
 
 const L = {
   en: {
-    logo: "Hamro Pusta", fit: "Fit", expandAll: "Expand all", collapse: "Collapse branch", expand: "Expand branch", gens: "generations", rename: "Rename", delFam: "Delete family", renamePrompt: "New family name:", delFamConf: "Delete this whole family and everyone in it? This cannot be undone.", sample: "Try a sample family", sampleName: "Sample: Thapa Magar Parivar", share: "Share", backupDue: "It has been a while since your last backup.", backupNever: "You have not saved a backup yet. Save one so your tree is never lost.", backupNow: "Save backup now", cycle: "A person cannot be their own ancestor.", rmPhoto: "Remove photo", results: "found", addFab: "Add person", theme: "Light or dark mode", exportB: "Save backup", importB: "Open backup", imported: "Backup opened.", badFile: "This file could not be opened.",
+    logo: "Hamro Pusta", framesTitle: "Printed Frames in Nepali Heritage Styles", framesSub: "Choose a frame for your family tree, then send your order by email.", framesNote: "Frame designs are inspired by traditional patterns and shown as drawings; the real frame may look slightly different. The price is an estimate and is confirmed by email.", frameCode: "Frame code", estTotal: "Estimated total", ordersTo: "Orders go to", sizeLbl: "Frame size", qtyLbl: "Quantity (1 to 50)", buyerName: "Your name", buyerPhone: "Phone / WhatsApp", buyerAddr: "Delivery address", buyerNote: "Notes (optional)", sendGmail: "Send order by email", copyOrder: "Copy order text", copied: "Order text copied.", copyFail: "Could not copy. Please select the text and copy it yourself.", needInfo: "Please fill in your name, phone and delivery address first.", attachHint: "Your email app will open. Please attach your tree (Print / PDF or Save backup) to that email.", died: "Died (BS year, leave empty if alive)", d: "d.", rel: "Relatives", badDates: "Death year is before birth year.", undo: "Undo", undone: "Restored.", deletedMsg: "Person deleted.", oldBrowser: "Your browser is old, so some colors may look plain. Please update Chrome or Safari for the best look.", fit: "Fit", expandAll: "Expand all", collapse: "Collapse branch", expand: "Expand branch", gens: "generations", rename: "Rename", delFam: "Delete family", renamePrompt: "New family name:", delFamConf: "Delete this whole family and everyone in it? This cannot be undone.", sample: "Try a sample family", sampleName: "Sample: Thapa Magar Parivar", share: "Share", backupDue: "It has been a while since your last backup.", backupNever: "You have not saved a backup yet. Save one so your tree is never lost.", backupNow: "Save backup now", cycle: "A person cannot be their own ancestor.", rmPhoto: "Remove photo", results: "found", addFab: "Add person", theme: "Light or dark mode", exportB: "Save backup", importB: "Open backup", imported: "Backup opened.", badFile: "This file could not be opened.",
     local: "Offline mode: saved on this device. Use \u201cSave backup\u201d to share with relatives or switch devices.",
     cloudNote: "Cloud sync active: changes update live for invited relatives.",
     load: "Loading\u2026", welcome: "Keep your family tree safe and share it with your relatives.",
@@ -524,7 +603,7 @@ const L = {
     searchPh: "Search name or birth year\u2026", print: "Print / PDF", membersCount: "members", saved: "Saved."
   },
   ne: {
-    logo: "हाम्रो पुस्ता", fit: "फिट", expandAll: "सबै खोल्नुहोस्", collapse: "हाँगा बन्द गर्नुहोस्", expand: "हाँगा खोल्नुहोस्", gens: "पुस्ता", rename: "नाम फेर्नुहोस्", delFam: "परिवार मेटाउनुहोस्", renamePrompt: "परिवारको नयाँ नाम:", delFamConf: "यो पूरै परिवार र यसका सबै सदस्य मेटाउने? यो फिर्ता हुँदैन।", sample: "नमुना परिवार हेर्नुहोस्", sampleName: "नमुना: थापा मगर परिवार", share: "सेयर", backupDue: "अन्तिम ब्याकअप लिएको धेरै समय भयो।", backupNever: "तपाईंले अहिलेसम्म ब्याकअप सेभ गर्नुभएको छैन। पुस्ता नगुमोस् भनेर एउटा सेभ गर्नुहोस्।", backupNow: "अहिले ब्याकअप सेभ गर्नुहोस्", cycle: "कोही आफ्नै पुर्खा हुन सक्दैन।", rmPhoto: "फोटो हटाउनुहोस्", results: "भेटियो", addFab: "सदस्य थप्नुहोस्", theme: "उज्यालो वा अँध्यारो मोड", exportB: "ब्याकअप सेभ", importB: "ब्याकअप खोल्नुहोस्", imported: "ब्याकअप खुल्यो।", badFile: "यो फाइल खोल्न सकिएन।",
+    logo: "हाम्रो पुस्ता", framesTitle: "नेपाली सम्पदा शैलीका प्रिन्टेड फ्रेम", framesSub: "आफ्नो वंशावलीका लागि फ्रेम छान्नुहोस्, अनि इमेलबाट अर्डर पठाउनुहोस्।", framesNote: "फ्रेमका डिजाइन परम्परागत बुट्टाबाट प्रेरित हुन् र चित्रका रूपमा देखाइएका छन्; वास्तविक फ्रेम अलि फरक देखिन सक्छ। मूल्य अनुमानित हो र इमेलबाट पक्का गरिन्छ।", frameCode: "फ्रेम कोड", estTotal: "अनुमानित जम्मा", ordersTo: "अर्डर जाने ठेगाना", sizeLbl: "फ्रेमको साइज", qtyLbl: "संख्या (१ देखि ५०)", buyerName: "तपाईंको नाम", buyerPhone: "फोन / WhatsApp", buyerAddr: "डेलिभरी ठेगाना", buyerNote: "टिप्पणी (ऐच्छिक)", sendGmail: "इमेलबाट अर्डर पठाउनुहोस्", copyOrder: "अर्डर विवरण कपी गर्नुहोस्", copied: "अर्डर विवरण कपी भयो।", copyFail: "कपी हुन सकेन। कृपया लेख छानेर आफैँ कपी गर्नुहोस्।", needInfo: "कृपया पहिले आफ्नो नाम, फोन र डेलिभरी ठेगाना भर्नुहोस्।", attachHint: "तपाईंको इमेल एप खुल्छ। कृपया त्यो इमेलमा आफ्नो वंशावली (प्रिन्ट / PDF वा ब्याकअप सेभ) संलग्न गर्नुहोस्।", died: "मृत्यु (वि.सं. साल, जीवित भए खाली छोड्नुहोस्)", d: "मृत्यु", rel: "नाता", badDates: "मृत्यु साल जन्म सालभन्दा अघि भयो।", undo: "फिर्ता गर्नुहोस्", undone: "फिर्ता भयो।", deletedMsg: "सदस्य मेटियो।", oldBrowser: "तपाईंको ब्राउजर पुरानो छ, त्यसैले केही रङ सादा देखिन सक्छन्। राम्रो देखिन Chrome वा Safari अपडेट गर्नुहोस्।", fit: "फिट", expandAll: "सबै खोल्नुहोस्", collapse: "हाँगा बन्द गर्नुहोस्", expand: "हाँगा खोल्नुहोस्", gens: "पुस्ता", rename: "नाम फेर्नुहोस्", delFam: "परिवार मेटाउनुहोस्", renamePrompt: "परिवारको नयाँ नाम:", delFamConf: "यो पूरै परिवार र यसका सबै सदस्य मेटाउने? यो फिर्ता हुँदैन।", sample: "नमुना परिवार हेर्नुहोस्", sampleName: "नमुना: थापा मगर परिवार", share: "सेयर", backupDue: "अन्तिम ब्याकअप लिएको धेरै समय भयो।", backupNever: "तपाईंले अहिलेसम्म ब्याकअप सेभ गर्नुभएको छैन। पुस्ता नगुमोस् भनेर एउटा सेभ गर्नुहोस्।", backupNow: "अहिले ब्याकअप सेभ गर्नुहोस्", cycle: "कोही आफ्नै पुर्खा हुन सक्दैन।", rmPhoto: "फोटो हटाउनुहोस्", results: "भेटियो", addFab: "सदस्य थप्नुहोस्", theme: "उज्यालो वा अँध्यारो मोड", exportB: "ब्याकअप सेभ", importB: "ब्याकअप खोल्नुहोस्", imported: "ब्याकअप खुल्यो।", badFile: "यो फाइल खोल्न सकिएन।",
     local: "अफलाइन मोड: यही डिभाइसमा सेभ हुन्छ। आफन्तलाई पठाउन \u201cब्याकअप सेभ\u201d प्रयोग गर्नुहोस्।",
     cloudNote: "क्लाउड सिङ्क सक्रिय छ: निमन्त्रित आफन्तहरूले तुरुन्तै देख्न सक्छन्।",
     load: "लोड हुँदैछ\u2026", welcome: "आफ्नो वंशावली सुरक्षित राख्नुहोस् र आफन्तसँग बाँड्नुहोस्।",
@@ -560,11 +639,13 @@ const t = k => L[lang][k] || k;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const getSpouses = p => Array.isArray(p.spouses) ? p.spouses : (p.spouse ? [p.spouse] : []);
 
-function toast(m) {
+function toast(m, actLabel, act) {
   const pm = $("#pdlg");
   if (pm && pm.open && $("#pmsg")) { $("#pmsg").textContent = m; clearTimeout(toast.p); toast.p = setTimeout(() => { const x = $("#pmsg"); if (x) x.textContent = ""; }, 4000); return; }
-  const e = $("#toast"); e.textContent = m; e.style.display = "block";
-  clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = "none", 4000);
+  const e = $("#toast"); e.textContent = m;
+  if (actLabel) { const bt = document.createElement("button"); bt.className = "link toastbtn"; bt.dataset.act = act; bt.textContent = actLabel; e.append(" ", bt); }
+  e.style.display = "block";
+  clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = "none", actLabel ? 9000 : 4000);
 }
 function fail(e) { console.error(e); toast(e && e.code === "permission-denied" ? t("ro") : t("err")); }
 const mail = () => ((user && user.email) || "").toLowerCase();
@@ -611,13 +692,13 @@ function render() {
         "</div>" +
         '<div id="treeBox"></div>' +
       "</div>" +
-      '<p class="hint">' + t("hint") + '</p><div id="invBox"></div>' +
+      '<p class="hint">' + t("hint") + '</p><div id="invBox"></div>' + frameShopHtml() +
     "</section>" +
     '<dialog id="pdlg"><form id="pf" class="form">' +
       '<div class="form-head"><strong id="formTitle">' + t("add") + '</strong><button type="button" class="link" id="cancelEdit" hidden>' + t("cancel") + '</button><button type="button" class="link" data-act="closeP" aria-label="Close">\u2715</button></div><p class="hint" id="pmsg" aria-live="polite" style="margin:0"></p>' +
       "<label>" + t("name") + '<input id="pn" required maxlength="60"></label>' +
       "<label>" + t("gender") + '<select id="pg"><option value="m">' + t("m") + '</option><option value="f">' + t("f") + "</option></select></label>" +
-      "<label>" + t("born") + '<input id="pb" inputmode="numeric" maxlength="4"></label>' +
+      "<label>" + t("born") + '<input id="pb" inputmode="numeric" maxlength="4"></label>' + "<label>" + t("died") + '<input id="pdd" inputmode="numeric" maxlength="4"></label>' +
       "<label>" + t("photo") + '<input id="pp" type="file" accept="image/*"></label>' + '<label class="chk" id="rmPhotoRow" hidden><input type="checkbox" id="rmPhoto"> ' + t("rmPhoto") + "</label>" +
       "<label>" + t("father") + '<select id="pfa"></select></label>' +
       "<label>" + t("mother") + '<select id="pmo"></select></label>' +
@@ -649,10 +730,11 @@ function setWatermark() {
 if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (cur) setWatermark(); });
 
 function backupBanner() {
-  if (isCloud || !Object.keys(store).some(k => k.includes("/people/"))) return "";
+  const ob = window.CSS && CSS.supports && !CSS.supports("color", "color-mix(in srgb, red, blue)") ? '<div class="note">' + t("oldBrowser") + "</div>" : "";
+  if (isCloud || !Object.keys(store).some(k => k.includes("/people/"))) return ob;
   const last = +pref("backup") || 0;
-  if (last && Date.now() - last < 14 * 864e5) return "";
-  return '<div class="note"><span>' + (last ? t("backupDue") : t("backupNever")) + '</span> <button class="btn sec" data-act="export">' + t("backupNow") + "</button></div>";
+  if (last && Date.now() - last < 14 * 864e5) return ob;
+  return ob + '<div class="note"><span>' + (last ? t("backupDue") : t("backupNever")) + '</span> <button class="btn sec" data-act="export">' + t("backupNow") + "</button></div>";
 }
 
 function closeP() { const d = $("#pdlg"); if (d && d.open) d.close(); }
@@ -698,7 +780,7 @@ async function deleteFamily() {
 
 async function makeSample() {
   const P = [
-    ["Dhan Thapa", "m", "2020"], ["Maya Thapa", "f", "2025", -1, -1, { f: "Kul Pun", m: "Devi Pun", s: "Santosh, Rekha" }],
+    ["Dhan Thapa", "m", "2020", -1, -1, null, "2080"], ["Maya Thapa", "f", "2025", -1, -1, { f: "Kul Pun", m: "Devi Pun", s: "Santosh, Rekha" }],
     ["Gita Thapa", "f", "2048", 0, 1], ["Ram Bahadur Thapa", "m", "2050", 0, 1], ["Hari Thapa", "m", "2053", 0, 1],
     ["Bishnu Gurung", "m", "2046", -1, -1, { f: "Hari Gurung", m: "Laxmi Gurung", s: "Ramesh, Sunita" }],
     ["Sita Magar", "f", "2055", -1, -1, { f: "Man Bahadur Magar", m: "Radha Magar", s: "Dilip, Kamala" }],
@@ -712,7 +794,7 @@ async function makeSample() {
     const fid = (await addDoc(collection(db, "families"), fam)).id;
     const col = collection(db, "families", fid, "people"), ids = [];
     for (const r of P) {
-      const res = await addDoc(col, { name: r[0], gender: r[1], born: r[2], father: "", mother: "", spouse: "", spouses: [], by: user.uid, photo: "", bf: r[5] || { f: "", m: "", s: "" } });
+      const res = await addDoc(col, { name: r[0], gender: r[1], born: r[2], father: "", mother: "", spouse: "", spouses: [], by: user.uid, photo: "", died: r[6] || "", bf: r[5] || { f: "", m: "", s: "" } });
       ids.push(res.id);
     }
     const pd = i => doc(db, "families", fid, "people", ids[i]);
@@ -732,6 +814,84 @@ function setLang(l) {
   lang = l; document.documentElement.lang = l; pref("lang", l);
   render();
   if (fs) Object.keys(fs).forEach(i => { const e = $("#" + i); if (e) e.value = fs[i]; });
+}
+
+function orderSummary() {
+  const fr = FRAME_DESIGNS.find(f => f.code === selFrame) || FRAME_DESIGNS[0];
+  const sz = FRAME_SIZES.find(x => x.code === selSize) || FRAME_SIZES[0];
+  const qty = Math.min(50, Math.max(1, parseInt(orderQty, 10) || 1));
+  const total = (fr.price + sz.add) * qty;
+  const text = [
+    "Hamro Pusta - Frame Order",
+    "Reference: " + orderRef,
+    "Family tree: " + ((cur && cur.name) || "") + " (" + mem.length + " members)",
+    "Frame: " + fr.code + " - " + fr.en,
+    "Size: " + sz.code + " - " + sz.label,
+    "Quantity: " + qty,
+    "Estimated total: NPR " + total.toLocaleString() + " (final price confirmed by email)",
+    "Name: " + orderForm.name,
+    "Phone/WhatsApp: " + orderForm.phone,
+    "Delivery address: " + orderForm.addr,
+    orderForm.note ? "Notes: " + orderForm.note : "",
+    "Please attach the tree (Print / PDF or Save backup file) to this email."
+  ].filter(Boolean).join("\n");
+  return { fr, sz, qty, total, text };
+}
+const orderReady = () => orderForm.name.trim() && orderForm.phone.trim() && orderForm.addr.trim();
+function syncOrder() {
+  const { fr, sz, total, text } = orderSummary();
+  const a = $("#selFrame"), b = $("#selTotal"), c = $("#orderPreview");
+  if (a) a.textContent = fr.code + " / " + sz.code;
+  if (b) b.textContent = "NPR " + total.toLocaleString();
+  if (c) c.textContent = text;
+  document.querySelectorAll(".frame-card").forEach(el => {
+    const on = el.dataset.code === selFrame;
+    el.classList.toggle("selected", on); el.setAttribute("aria-pressed", String(on));
+  });
+}
+function orderMsg(m) { const e = $("#orderMsg"); if (e) e.textContent = m || ""; }
+async function copyText(txt) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+function sendOrder() {
+  if (!orderReady()) {
+    orderMsg(t("needInfo"));
+    const first = ["oName", "oPhone", "oAddr"].find(i => !orderForm[{ oName: "name", oPhone: "phone", oAddr: "addr" }[i]].trim());
+    if (first && $("#" + first)) $("#" + first).focus();
+    return;
+  }
+  const { text } = orderSummary();
+  const url = "mailto:" + ORDER_GMAIL + "?subject=" + encodeURIComponent("Hamro Pusta Frame Order " + orderRef + " - " + ((cur && cur.name) || "")) + "&body=" + encodeURIComponent(text);
+  window.__hpMail = url;
+  orderMsg(t("attachHint"));
+  const a = document.createElement("a"); a.href = url; document.body.appendChild(a); a.click(); a.remove();
+}
+function frameShopHtml() {
+  const cards = FRAME_DESIGNS.map(f => {
+    const on = f.code === selFrame;
+    return '<button type="button" class="frame-card' + (on ? " selected" : "") + '" data-act="pickFrame" data-code="' + esc(f.code) + '" aria-pressed="' + on + '">' +
+      '<div class="frame-top"><span class="frame-code">' + esc(f.code) + "</span><span>NPR " + f.price.toLocaleString() + "+</span></div>" +
+      '<div class="frame-preview ' + f.cls + '"><div class="mini-tree"><span class="mini-pill">' + esc((cur && cur.name) || t("logo")) + '</span><div class="mini-row"><span class="mini-pill">P1</span><span class="mini-pill">P2</span></div><span class="mini-pill">P3</span></div></div>' +
+      '<div class="frame-name">' + esc(lang === "ne" ? f.ne : f.en) + '</div><p class="frame-desc">' + esc(lang === "ne" ? f.neDesc : f.enDesc) + "</p></button>";
+  }).join("");
+  const sizes = FRAME_SIZES.map(x => '<option value="' + esc(x.code) + '"' + (x.code === selSize ? " selected" : "") + ">" + esc(x.code + " \u2014 " + x.label + (x.add ? " (+" + x.add.toLocaleString() + ")" : "")) + "</option>").join("");
+  const { fr, sz, total, text } = orderSummary();
+  return '<div class="frame-shop"><div class="frame-shop-head"><h2>' + t("framesTitle") + '</h2></div><p class="hint" style="margin:0">' + t("framesSub") + '</p><div class="frame-grid">' + cards + "</div>" +
+    '<div class="order-panel"><div class="selected-summary"><span><strong>' + t("frameCode") + ':</strong> <span class="badge" id="selFrame">' + esc(fr.code + " / " + sz.code) + '</span></span><span><strong>' + t("estTotal") + ':</strong> <strong id="selTotal">NPR ' + total.toLocaleString() + '</strong></span><span class="hint" style="margin:0">' + t("ordersTo") + ": <strong>" + esc(ORDER_GMAIL) + "</strong></span></div>" +
+    '<div class="order-grid"><label>' + t("sizeLbl") + '<select id="oSize">' + sizes + "</select></label>" +
+    "<label>" + t("qtyLbl") + '<input id="oQty" type="number" min="1" max="50" inputmode="numeric" value="' + esc(orderQty) + '"></label>' +
+    "<label>" + t("buyerName") + '<input id="oName" maxlength="80" value="' + esc(orderForm.name) + '"></label>' +
+    "<label>" + t("buyerPhone") + '<input id="oPhone" type="tel" maxlength="40" value="' + esc(orderForm.phone) + '"></label>' +
+    "<label>" + t("buyerAddr") + '<input id="oAddr" maxlength="140" value="' + esc(orderForm.addr) + '"></label>' +
+    "<label>" + t("buyerNote") + '<input id="oNote" maxlength="160" value="' + esc(orderForm.note) + '"></label></div>' +
+    '<div class="order-box" id="orderPreview">' + esc(text) + '</div><p class="hint" id="orderMsg" aria-live="polite" style="margin:0"></p>' +
+    '<div class="order-actions"><button type="button" class="btn" data-act="sendOrder">' + t("sendGmail") + '</button><button type="button" class="btn sec" data-act="copyOrder">' + t("copyOrder") + "</button></div></div>" +
+    '<p class="hint" style="margin:12px 0 0">' + t("framesNote") + "</p></div>";
 }
 
 function drawInvite() {
@@ -773,6 +933,7 @@ function populateEditForm(id) {
   $("#pn").value = p.name || "";
   $("#pg").value = p.gender || "m";
   $("#pb").value = p.born || "";
+  $("#pdd").value = p.died || "";
   opts("#pfa", "m", id);
   opts("#pmo", "f", id);
   opts("#psp", null, id);
@@ -828,8 +989,8 @@ function draw() {
 
   const card = p => {
     const f = p.gender === "f";
-    const b = p.born ? "<small>" + t("b") + " " + esc(p.born) + "</small>" : "";
-    const hit = q && ((p.name || "").toLowerCase().includes(q) || (p.born || "").includes(q)) ? " hit" : "";
+    const b = (p.born || p.died) ? "<small>" + (p.born ? t("b") + " " + esc(p.born) : "") + (p.died ? " \u2013 " + t("d") + " " + esc(p.died) : "") + "</small>" : "";
+    const hit = q && ((p.name || "").toLowerCase().includes(q) || (p.born || "").includes(q) || (p.died || "").includes(q)) ? " hit" : "";
     const av = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo || "")
       ? '<img class="av" alt="" src="' + p.photo + '">'
       : '<span class="av">' + esc((p.name || "?").charAt(0)) + "</span>";
@@ -887,6 +1048,37 @@ function draw() {
   if (fEl) fEl.textContent = q ? box.querySelectorAll(".p.hit").length + " " + t("results") : "";
 }
 
+function relsOf(p) {
+  const by = {}; mem.forEach(m => by[m.id] = m);
+  const out = [], seen = new Set([p.id]);
+  const add = (q, en, ne) => { if (q && !seen.has(q.id)) { seen.add(q.id); out.push([en, ne, q]); } };
+  const par = x => [by[x.father], by[x.mother]].filter(Boolean);
+  const kids = x => mem.filter(m => m.father === x.id || m.mother === x.id);
+  const sibs = x => { const r = new Map(); par(x).forEach(pp => kids(pp).forEach(c => { if (c.id !== x.id) r.set(c.id, c); })); return [...r.values()]; };
+  const elder = (a, b) => (+a.born && +b.born) ? (+a.born < +b.born ? 1 : -1) : 0;
+  const sp = x => getSpouses(x).map(i => by[i]).filter(Boolean);
+  sp(p).forEach(x => add(x, x.gender === "f" ? "Wife" : "Husband", x.gender === "f" ? "श्रीमती" : "श्रीमान्"));
+  par(p).forEach(x => add(x, x.gender === "f" ? "Mother" : "Father", x.gender === "f" ? "आमा" : "बुबा"));
+  sibs(p).forEach(x => { const e = elder(x, p); if (x.gender === "f") add(x, "Sister", e > 0 ? "दिदी" : e < 0 ? "बहिनी" : "दिदीबहिनी"); else add(x, "Brother", e > 0 ? "दाजु" : e < 0 ? "भाइ" : "दाजुभाइ"); });
+  kids(p).forEach(c => add(c, c.gender === "f" ? "Daughter" : "Son", c.gender === "f" ? "छोरी" : "छोरा"));
+  kids(p).forEach(c => kids(c).forEach(g => add(g, g.gender === "f" ? "Granddaughter" : "Grandson", g.gender === "f" ? "नातिनी" : "नाति")));
+  par(p).forEach(pp => par(pp).forEach(g => add(g, g.gender === "f" ? "Grandmother" : "Grandfather", g.gender === "f" ? "हजुरआमा" : "हजुरबुबा")));
+  par(p).forEach(pp => sibs(pp).forEach(u => {
+    const fs = pp.id === p.father, e = elder(u, pp);
+    if (u.gender === "f") add(u, fs ? "Aunt (father\u2019s sister)" : "Aunt (mother\u2019s sister)", fs ? "फुपू" : "मौसी");
+    else add(u, fs ? "Uncle (father\u2019s brother)" : "Uncle (mother\u2019s brother)", fs ? (e > 0 ? "ठूलोबुबा" : "काका") : "मामा");
+    sp(u).forEach(w => add(w, u.gender === "f" ? "Uncle by marriage" : "Aunt by marriage", u.gender === "f" ? (fs ? "फुपाजु" : "मौसा") : (fs ? (e > 0 ? "ठूलीआमा" : "काकी") : "माइजु")));
+    kids(u).forEach(c => add(c, "Cousin", "दाजुभाइ/दिदीबहिनी"));
+  }));
+  sibs(p).forEach(x => kids(x).forEach(c => add(c, c.gender === "f" ? "Niece" : "Nephew", x.gender === "f" ? (c.gender === "f" ? "भान्जी" : "भान्जा") : (c.gender === "f" ? "भतिजी" : "भतिजा"))));
+  sp(p).forEach(x => par(x).forEach(y => add(y, y.gender === "f" ? "Mother-in-law" : "Father-in-law", y.gender === "f" ? "सासू" : "ससुरा")));
+  return out;
+}
+function relHtml(p) {
+  const r = relsOf(p);
+  return r.length ? "<strong>" + t("rel") + "</strong><ul>" + r.map(x => "<li>" + esc(lang === "ne" ? x[1] : x[0]) + ": " + esc(x[2].name) + "</li>").join("") + "</ul>" : "";
+}
+
 function her(id) {
   const p = mem.find(m => m.id === id);
   if (!p) return;
@@ -901,7 +1093,7 @@ function her(id) {
   }
   if (sibs.length) h += "<strong>" + t("sibs") + "</strong>" + list(sibs);
   if (!h) h = '<p class="hint">' + t("noBf") + "</p>";
-  $("#dlgBody").innerHTML = "<h2>" + esc(p.name) + (lang === "ne" ? "" : "\u2019s ") + t(p.gender === "f" ? "her" : "herM") + "</h2>" + h;
+  $("#dlgBody").innerHTML = "<h2>" + esc(p.name) + (lang === "ne" ? "" : "\u2019s ") + t(p.gender === "f" ? "her" : "herM") + "</h2>" + h + relHtml(p);
   $("#dlg").showModal();
 }
 
@@ -932,23 +1124,37 @@ function openFam(id, fallback) {
   }, fail);
 }
 
+let lastDel = null;
 async function deleteAndCleanPerson(id) {
-  const updates = [];
+  const person = mem.find(m => m.id === id);
+  if (!person) return;
+  const { id: _i, ...data } = person;
+  const undoList = [], updates = [];
   mem.forEach(m => {
     if (m.id === id) return;
-    const patch = {};
-    if (m.father === id) patch.father = "";
-    if (m.mother === id) patch.mother = "";
+    const patch = {}, before = {};
+    if (m.father === id) { patch.father = ""; before.father = id; }
+    if (m.mother === id) { patch.mother = ""; before.mother = id; }
     const sps = getSpouses(m);
-    if (sps.includes(id)) {
-      patch.spouses = sps.filter(x => x !== id);
-      patch.spouse = patch.spouses[0] || "";
-    }
-    if (Object.keys(patch).length) updates.push(updateDoc(personDoc(m.id), patch));
+    if (sps.includes(id)) { patch.spouses = sps.filter(x => x !== id); patch.spouse = patch.spouses[0] || ""; before.spouses = sps; before.spouse = m.spouse || ""; }
+    if (Object.keys(patch).length) { updates.push(updateDoc(personDoc(m.id), patch)); undoList.push([m.id, before]); }
   });
   await Promise.all(updates);
   await deleteDoc(personDoc(id));
   if (editingId === id) resetForm();
+  lastDel = { famId: cur.id, id, data, undoList };
+  toast(t("deletedMsg"), t("undo"), "undo");
+}
+
+async function undoDelete() {
+  const d = lastDel;
+  if (!d || !cur || cur.id !== d.famId) return;
+  lastDel = null;
+  try {
+    await setDoc(personDoc(d.id), d.data);
+    for (const [mid, before] of d.undoList) await updateDoc(personDoc(mid), before);
+    toast(t("undone"));
+  } catch (e) { fail(e); }
 }
 
 function shrink(file) {
@@ -1017,12 +1223,19 @@ document.addEventListener("click", e => {
     document.documentElement.dataset.theme = nx; pref("theme", nx);
     if (cur) setWatermark();
   }
+  else if (a === "pickFrame") { selFrame = b.dataset.code; syncOrder(); }
+  else if (a === "sendOrder") sendOrder();
+  else if (a === "copyOrder") { copyText(orderSummary().text).then(ok => orderMsg(ok ? t("copied") : t("copyFail"))); }
+  else if (a === "undo") { undoDelete(); $("#toast").style.display = "none"; }
   else if (a === "her") her(id);
   else if (a === "edit") populateEditForm(id);
   else if (a === "del" && confirm(t("conf"))) deleteAndCleanPerson(id).catch(fail);
 });
 
 document.addEventListener("input", e => {
+  const om = { oName: "name", oPhone: "phone", oAddr: "addr", oNote: "note" }[e.target.id];
+  if (om) { orderForm[om] = e.target.value; syncOrder(); orderMsg(""); return; }
+  if (e.target.id === "oQty") { orderQty = e.target.value; syncOrder(); return; }
   if (e.target.id === "searchBox") {
     searchTerm = e.target.value;
     draw();
@@ -1038,6 +1251,8 @@ document.addEventListener("keydown", e => {
 });
 
 document.addEventListener("change", e => {
+  if (e.target.id === "oSize") { selSize = e.target.value; syncOrder(); return; }
+  if (e.target.id === "oQty") { orderQty = Math.min(50, Math.max(1, parseInt(e.target.value, 10) || 1)); e.target.value = orderQty; syncOrder(); return; }
   if (e.target.id === "psp" && e.target.value) {
     if (!editSpouses.includes(e.target.value)) editSpouses.push(e.target.value);
     e.target.value = "";
@@ -1058,6 +1273,7 @@ document.addEventListener("submit", async e => {
     name: n,
     gender: $("#pg").value,
     born: $("#pb").value.trim(),
+    died: $("#pdd").value.trim(),
     father: $("#pfa").value,
     mother: $("#pmo").value,
     spouses: finalSpouses,
@@ -1067,6 +1283,7 @@ document.addEventListener("submit", async e => {
   };
   d.bf = { f: $("#bf1").value.trim(), m: $("#bf2").value.trim(), s: $("#bf3").value.trim() };
 
+  if (d.born && d.died && +d.died < +d.born) { toast(t("badDates")); return; }
   const bad = new Set();
   if (editingId) {
     const st = [editingId];
@@ -1155,6 +1372,7 @@ imp.addEventListener("change", () => {
   imp.value = "";
 });
 
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 if (pref("lang") === "ne") { lang = "ne"; document.documentElement.lang = "ne"; }
 if (pref("theme")) document.documentElement.dataset.theme = pref("theme");
 render();
